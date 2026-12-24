@@ -68,6 +68,9 @@ export function validateAll(root = '.') {
         if (!(build.meta.minutes > 0) || !build.meta.goal) fail('the build needs minutes and a goal')
         if (build.meta.concepts.length) fail('put key ideas in the lesson, not in the build')
       }
+      for (const name of ['lesson.md', 'build.md'].filter((n) => existsSync(join(base, n))))
+        for (const [, file] of readFileSync(join(base, name), 'utf8').matchAll(/\]\((files\/[^)]+)\)/g))
+          if (!existsSync(join(root, 'public', file))) fail(`missing download: public/${file}`)
       const interview = read(join(base, 'interview.json'))
       if (interview.length < 3) fail('needs at least 3 interview questions')
       for (const q of interview) if (!q.question || !q.answer || !LEVELS.includes(q.level)) fail(`bad interview question: ${q.question}`)

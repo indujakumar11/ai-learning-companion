@@ -1,0 +1,12 @@
+[
+  { "id": "q01", "kind": "direct", "question": "How long do reset links last?", "needs": ["expire after 30 minutes"] },
+  { "id": "q02", "kind": "direct", "question": "When are invoices emailed?", "needs": ["first day of each month"] },
+  { "id": "q03", "kind": "direct", "question": "How many projects does the Free plan allow?", "needs": ["Free allows three projects"] },
+  { "id": "q04", "kind": "other words", "question": "I want my money back for a yearly subscription", "needs": ["within 30 days of purchase"] },
+  { "id": "q05", "kind": "other words", "question": "My phone was stolen and I can't sign in", "needs": ["verify their identity"] },
+  { "id": "q06", "kind": "exact code", "question": "ERR-4012", "needs": ["old signing secret"] },
+  { "id": "q07", "kind": "two parts", "question": "How long do export links and reset links stay valid?", "needs": ["valid for seven days", "expire after 30 minutes"] },
+  { "id": "q08", "kind": "missing", "question": "How much does the Business plan cost?", "needs": [] },
+  { "id": "q09", "kind": "missing", "question": "Is there a phone number for customers?", "needs": [] },
+  { "id": "q10", "kind": "off topic", "question": "What is the capital of France?", "needs": [] }
+]

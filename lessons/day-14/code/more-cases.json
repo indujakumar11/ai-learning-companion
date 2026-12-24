@@ -1,0 +1,22 @@
+[
+  { "id": "q11", "kind": "direct", "question": "When does deleting an account become permanent?", "needs": ["permanent after 14 days"] },
+  { "id": "q12", "kind": "direct", "question": "Which port does the sync agent need?", "needs": ["port 443"] },
+  { "id": "q13", "kind": "direct", "question": "Can Business customers add a purchase order number?", "needs": ["purchase order number to every invoice"] },
+  { "id": "q14", "kind": "direct", "question": "How long does an approved refund take to appear?", "needs": ["five to ten working days"] },
+  { "id": "q15", "kind": "direct", "question": "Who decides about refunds?", "needs": ["finance makes the decision"] },
+  { "id": "q16", "kind": "direct", "question": "Which file formats can projects be exported as?", "needs": ["CSV or JSON"] },
+  { "id": "q17", "kind": "other words", "question": "The bank said no to my card", "needs": ["bank declined the card"] },
+  { "id": "q18", "kind": "other words", "question": "Can I get all my files out as a spreadsheet?", "needs": ["CSV or JSON"] },
+  { "id": "q19", "kind": "other words", "question": "There are two payments on my statement", "needs": ["dates of both charges"] },
+  { "id": "q20", "kind": "other words", "question": "Can I switch to a cheaper tier?", "needs": ["change plan at any time"] },
+  { "id": "q21", "kind": "other words", "question": "Can you bring back an account I closed last month?", "needs": ["nothing can be recovered"] },
+  { "id": "q22", "kind": "other words", "question": "I forgot my login details", "needs": ["Forgot password link"] },
+  { "id": "q23", "kind": "exact code", "question": "What does ERR-5003 mean?", "needs": ["one project at a time"] },
+  { "id": "q24", "kind": "exact code", "question": "ERR-4021 on checkout", "needs": ["bank declined the card"] },
+  { "id": "q25", "kind": "exact code", "question": "What is new in version 2.3?", "needs": ["symbolic links"] },
+  { "id": "q26", "kind": "two parts", "question": "Where do I turn on two-factor and where do I change my plan?", "needs": ["turned on under Settings", "change plan at any time"] },
+  { "id": "q27", "kind": "missing", "question": "Do you have an app for Android?", "needs": [] },
+  { "id": "q28", "kind": "missing", "question": "Is there a student discount on the Team plan?", "needs": [] },
+  { "id": "q29", "kind": "missing", "question": "Which countries are your servers in?", "needs": [] },
+  { "id": "q30", "kind": "off topic", "question": "Who won the match yesterday?", "needs": [] }
+]

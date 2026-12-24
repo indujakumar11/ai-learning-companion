@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c1c1a; background: #faf9f6; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1rem; }
+input, select, button { font: inherit; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid #8a877f; border-radius: 0.4rem; max-width: 100%; }
+button { background: #234f3f; color: #fff; border-color: #234f3f; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.plain { background: none; color: #234f3f; border: 0; text-decoration: underline; }
+button.cite { min-height: 1.75rem; min-width: 1.75rem; padding: 0; margin: 0 0.15rem; font-size: 0.85rem; }
+[role="alert"] { color: #9b1c1c; }
+.auth form, .auth label { display: grid; gap: 0.5rem; }
+.auth form { gap: 1rem; margin: 1.5rem 0 0.5rem; }
+.workspace header { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; justify-content: space-between; }
+.workspace li, .answer p, blockquote { overflow-wrap: anywhere; }
+.workspace ul { padding-left: 1.2rem; }
+.upload { display: grid; gap: 0.25rem; margin-top: 1rem; }
+.workspace > form { display: flex; flex-wrap: wrap; gap: 0.5rem; position: sticky; bottom: 0; padding: 0.75rem 0; background: #faf9f6; }
+.workspace > form input { flex: 1 1 12rem; }
+blockquote { margin: 0; padding: 0.75rem 1rem; border-left: 3px solid #234f3f; background: #fff; }

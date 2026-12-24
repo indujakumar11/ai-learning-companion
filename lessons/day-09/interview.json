@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is chunking, and why is it needed?",
+    "answer": "Cutting documents into pieces before embedding them. One embedding can represent **one idea** well, but not forty pages. Small pieces also mean that you send the chat model only what it needs, which is faster and cheaper, and lets you show the exact source." },
+  { "level": "intermediate", "question": "How do you choose the chunk size and the overlap?",
+    "answer": "I start with the structure: headings, then paragraphs. Then I set a maximum, for example about **200 to 500 tokens**, and a small overlap.\n\nThose numbers are a first guess. I read some chunks, then measure search quality on a fixed set of questions with two or three sizes. Short facts often like smaller chunks, and explanations need larger ones." },
+  { "level": "scenario", "question": "Users say your assistant ignores tables in the documents. What do you look at?",
+    "answer": "First the chunks themselves. Probably a table was cut, so rows lost their **header row**, or the text was taken from a PDF and the columns are mixed up.\n\nPossible fixes: keep a table in one chunk, repeat the header with every group of rows, or write each row as a sentence, such as \"Team plan: 50 projects\". Then I'd test with questions whose answers are in tables." },
+  { "level": "engineering", "question": "How do you test a chunker?",
+    "answer": "I test rules, not exact output: **no text is lost**, no chunk is over the limit, two sections never share a chunk, every chunk knows its headings, and the same document always gives the same ids. I also try awkward cases, such as a `#` inside code, a heading without text and one giant sentence.\n\nThen I read chunks from real documents, because tests only find the problems that I thought of." }
+]

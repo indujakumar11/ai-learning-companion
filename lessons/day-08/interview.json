@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is an embedding?",
+    "answer": "A list of numbers that a model makes from a text, so that **texts with similar meanings get similar numbers**. You compare two of them, usually with cosine similarity.\n\nCommon uses are search by meaning, finding duplicates, grouping, and choosing the text for a chat model to read." },
+  { "level": "intermediate", "question": "What is the difference between cosine similarity and the dot product?",
+    "answer": "The dot product depends on direction **and** length. Cosine divides by both lengths, so only the direction counts.\n\nIf the vectors already have length 1, the two give the same number, and the dot product is cheaper. Many embedding services return vectors of length 1, but check that instead of assuming it." },
+  { "level": "scenario", "question": "Search by meaning works well, except when customers type error codes. Why, and what would you do?",
+    "answer": "A code such as `ERR-4012` has almost no meaning for the model, and it looks nearly the same as `ERR-4021`. So the wrong code can come first.\n\nI would add **keyword search**, which matches the exact code, and merge both result lists. That is called hybrid search. I would test it with a set of real questions that includes codes." },
+  { "level": "engineering", "question": "You have to change the embedding model in a live product. How do you do it safely?",
+    "answer": "Old and new vectors can't be mixed, so I would **build a second index next to the first**. Embed all documents with the new model, compare both indexes on a fixed set of questions, and then switch the reading side in one step. Keep the old index until the new one has proved itself.\n\nStore the model's name with every vector and filter on it, so that a mix can't happen by accident." }
+]

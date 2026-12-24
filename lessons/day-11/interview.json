@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is RAG?",
+    "answer": "Retrieval-augmented generation. For each question, the app **searches** your documents, puts the best pieces in the prompt, and asks the model to answer **only from them**.\n\nIt lets a model use private or recent information without training, and it makes sources possible." },
+  { "level": "intermediate", "question": "How do you reduce made-up answers in a RAG system?",
+    "answer": "In layers. Better **search**, so that the right text is there. A **gate** that refuses when nothing relevant was found. A **rule** with an exact refusal sentence. **Citations** for each sentence, checked in code. A low temperature.\n\nThen I measure with questions that have no answer, because you can't see this problem if you test only questions that do. None of these brings the number to zero." },
+  { "level": "scenario", "question": "Your assistant says \"I don't know\" too often. How do you investigate?",
+    "answer": "I take ten of those questions and check where each was lost. Either the **gate** dropped the right chunk, or the search never **found** it, or the model had the text and **refused anyway**.\n\nEach needs another fix: measure the limit again, improve the chunks or add word search, or soften the rule for part answers. Before changing anything, I'd run the questions that should be refused as well, so that I don't swap one problem for another." },
+  { "level": "engineering", "question": "What can and can't you check automatically about citations?",
+    "answer": "Code can check that each number **exists**, that sentences have one, and that a refusal has none. Code can also compare names, numbers and dates with the source text.\n\nWhether the source truly **supports** the sentence needs reading. A second model can judge that for a sample, but it makes mistakes too, so I compare its verdicts with a person's first." }
+]

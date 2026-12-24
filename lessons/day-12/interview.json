@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is hybrid search?",
+    "answer": "Running search by **meaning** (embeddings) and search by **words** (usually BM25) for the same question, then merging the results. Meaning finds other wordings, and words find exact codes, names and numbers." },
+  { "level": "intermediate", "question": "How does Reciprocal Rank Fusion work, and why not add the scores?",
+    "answer": "Each list gives a result **1 ÷ (k + position)** points, with k usually 60, and the points are added up. Results that are good in several lists rise to the top.\n\nScores from different searches have different ranges, so adding them lets one search dominate. Positions can always be compared. The price is that RRF ignores **how much** better first place was." },
+  { "level": "scenario", "question": "You build one RAG system for many customers. How do you keep their documents apart?",
+    "answer": "Every row has an owner or tenant id. The id comes from the **session on the server**, and it's part of the WHERE clause in every query. I make it a required argument, so forgetting it doesn't compile. In Postgres, row-level security can be a second wall.\n\nThen I write a test in which one customer tries to find, list and delete another's document, and I check that this test **fails** when I remove the filter. Logs and caches need the same separation." },
+  { "level": "engineering", "question": "In which order would you improve a RAG system with weak answers?",
+    "answer": "First a **test set**, so that I can see changes. Then I look at real failures and fix the cheapest cause: broken text or bad chunks, then hybrid search, then filters or rewriting for follow-ups, then a reranker if the right chunk is found but ranked too low.\n\nI change one thing at a time and record quality **and** delay. A bigger chat model comes last, because it can't use text that it never receives." }
+]

@@ -1,0 +1,23 @@
+// scripts/help-texts.ts - 20 short texts from an invented help centre.
+export const HELP_TEXTS = [
+  "You can request a refund within 30 days of purchase.",
+  "To reset your password, use the Forgot password link on the sign-in page.",
+  "Invoices are emailed on the first day of each month.",
+  "Export your projects from Settings as a CSV file.",
+  "Orders ship within two business days.",
+  "Turn on two-factor authentication under Settings, then Security.",
+  "You can change your plan at any time from the Billing page.",
+  "Deleted projects stay in the bin for 14 days.",
+  "Add team members from the Members page.",
+  "Our support team answers on weekdays between 9:00 and 17:00.",
+  "The mobile app works offline and syncs when you reconnect.",
+  "Update your card details under Billing, then Payment method.",
+  "Error ERR-4021 means the bank declined the card.",
+  "Error ERR-4012 means a webhook had the wrong signature.",
+  "Students get half price with a valid university email address.",
+  "Dark mode follows the setting of your computer.",
+  "You can import tasks from a spreadsheet.",
+  "Closing your account removes all personal data.",
+  "Press Ctrl and K to open the search box.",
+  "Shared links expire after seven days.",
+];

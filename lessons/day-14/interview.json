@@ -1,0 +1,12 @@
+[
+  { "level": "basic", "question": "How do you evaluate a RAG system?",
+    "answer": "In two parts. For the **search**, I use questions with known source texts and measure recall@k and MRR. For the **answer**, I check whether it is correct, supported by its sources, and refuses when it should.\n\nThe set includes other wordings, exact codes and questions **without** an answer." },
+  { "level": "intermediate", "question": "What is the difference between recall@k and precision@k?",
+    "answer": "**Recall@k** is the share of everything needed that appears in the first k results. **Precision@k** is the share of those k results that are useful.\n\nIn RAG I look at recall first, because the model can't use a text that isn't there. Precision matters too: useless chunks cost tokens and can confuse the model." },
+  { "level": "scenario", "question": "A customer sends you a screenshot of a wrong answer. What do you do?",
+    "answer": "I reproduce the question and follow it through the stages: is the text in the index, was it found, did it pass the gate, was it in the prompt, and what did the model do with it? The **first** stage that lost it is where I fix.\n\nThen I add the question to the evaluation set, change one thing, and run **all** questions, so that the fix doesn't break others. If the document itself was old, I look at why the update failed." },
+  { "level": "engineering", "question": "How would you use a model as a judge, and what can go wrong?",
+    "answer": "I give it the answer, the sources and strict rules, and ask for structured output. Then I compare it with **human verdicts** on a sample before I trust it.\n\nThings that go wrong: it prefers long answers, is too kind to its own kind of text, changes when the judge model changes, or breaks. Failures must count as **unknown**, never as a pass. I use it for trends and to choose what a person should read, not as the final truth." },
+  { "level": "engineering", "question": "How do you stop quality from getting worse with each release?",
+    "answer": "A fixed evaluation set runs automatically on each change, and its numbers are compared with a saved **baseline**. The change is stopped if any number falls by more than a small margin. I check each number separately, because an average can hide a loss.\n\nI keep some questions aside that nobody tunes for, and I add real failures from production all the time." }
+]

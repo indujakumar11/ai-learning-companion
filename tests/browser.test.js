@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core'
 const BASE = '/ai-learning-companion/'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
 const WIDTHS = [360, 390, 430, 768, 1024, 1440]
-const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/8', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
+const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/16', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
 let server, browser, url
 
 beforeAll(async () => {
@@ -58,11 +58,11 @@ describe.concurrent('layout', () => {
     for (const p of PAGES) {
       await page.goto(`${url}#/${p}`)
       await page.locator('h1').first().waitFor()
-      if (p === 'day/1' || p === 'day/6') {
+      if (['day/1', 'day/6', 'day/13'].includes(p)) {
         await page.getByRole('button', { name: 'Expand all sections' }).click()
         for (const s of await page.locator('summary').all()) await s.click()
       }
-      if (p === 'day/6') {
+      if (p === 'day/6' || p.endsWith('/project')) {
         for (const b of await page.locator('.step-toggle').all()) if ((await b.getAttribute('aria-expanded')) === 'false') {
           await b.click()
           expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)

@@ -1,0 +1,12 @@
+[
+  { "level": "basic", "question": "When would you use RAG, and when fine-tuning?",
+    "answer": "**RAG** changes what the model can see. I use it for facts, private documents and information that changes. **Fine-tuning** changes how the model behaves. I use it for a fixed style, format or narrow task, when I have good examples and prompting wasn't enough.\n\nThey can be combined, but most products need only the first." },
+  { "level": "intermediate", "question": "Some models accept a million tokens. Is RAG still useful?",
+    "answer": "Yes. With long context you send **everything for every question**, so cost and waiting time grow with the documents. You also can't easily give each user different documents, and a detail can get lost in a very long prompt.\n\nBut for a small set of documents that everyone may read, I'd put them all in the prompt first. It's simpler, and there is no search that can fail." },
+  { "level": "scenario", "question": "A user uploads a PDF, and the assistant knows nothing about it. How do you find the cause?",
+    "answer": "I follow the file. Did the upload succeed, and how many **chunks** did it make? Zero or very few suggests a scan or a file that couldn't be read. Then I read the extracted text, because columns and tables can be mixed up. Then I check that the chunks have the right **owner** and embedding model, and that a search returns them.\n\nAfterwards, I'd make the app say so at upload time: \"No text found. This may be a scan.\"" },
+  { "level": "engineering", "question": "How do you handle file uploads safely in an AI app?",
+    "answer": "Require a login, limit **size, pages and number of files**, and check the first bytes instead of the name. Parse with a maintained library, and treat failure as normal. Clean the file name, and never use it as a path.\n\nThe **text** isn't trustworthy either. It may contain instructions for the model, so it's passed as data, and the model gets no dangerous abilities. Logs contain counts, not content, and deleting a file removes its chunks as well." },
+  { "level": "engineering", "question": "Walk me through how you would store sessions.",
+    "answer": "After login, I create at least 32 random bytes and send them in a cookie that is `HttpOnly`, `Secure` and `SameSite`. The database keeps only a **hash** of the value, with the user and an end date.\n\nEach request looks up the hash. Logging out deletes the row, so an old cookie stops working at once. For a real product, I'd use a maintained library instead of my own code." }
+]
