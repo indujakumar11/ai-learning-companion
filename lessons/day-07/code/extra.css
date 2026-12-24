@@ -1,0 +1,5 @@
+/* add to the end of src/app/globals.css */
+.chat header { display: flex; align-items: center; justify-content: space-between; }
+.assistant { margin-bottom: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.assistant pre { overflow-x: auto; margin: 8px 0; padding: 12px; border-radius: 8px; background: #1c2420; color: #eef2ef; }
+.assistant code { font-family: ui-monospace, monospace; }

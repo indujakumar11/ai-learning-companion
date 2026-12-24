@@ -1,0 +1,55 @@
+[
+  {
+    "id": "d01-q1", "type": "choice", "concept": "stateless",
+    "question": "A user says \"I'm Priya\". In the next message they ask \"What's my name?\" and the bot doesn't know. What is the most likely cause?",
+    "options": ["The model needs more training", "The app sent only the newest message", "The temperature is too high", "The context window is full"],
+    "answer": 1,
+    "explanations": [
+      "Training is not involved. The weights don't change while you chat.",
+      "Each call starts from nothing, so the app must send the earlier messages again.",
+      "Temperature changes how words are picked. It can't bring back a message that was never sent.",
+      "Two short messages are nowhere near filling the window."
+    ]
+  },
+  {
+    "id": "d01-q2", "type": "choice", "concept": "window",
+    "question": "Your window is 4,000 tokens and you send 3,900 tokens of history. What problem should you expect?",
+    "options": ["None, because the answer isn't counted", "The answer has room for only about 100 tokens", "The model will learn the history and need less space", "The temperature will rise"],
+    "answer": 1,
+    "explanations": [
+      "The answer is counted. Input and output share the same window.",
+      "Only what is left over is free for the answer, so it could be cut off.",
+      "The model never learns from a call. The history takes the same space every time.",
+      "Temperature is a setting you choose. It has nothing to do with length."
+    ]
+  },
+  {
+    "id": "d01-q3", "type": "code",
+    "question": "What does this tell you about the answer?",
+    "code": "const data = await response.json();\nconsole.log(data.done_reason); // \"length\"",
+    "options": ["It finished normally", "It was cut off at the output limit", "It contains a mistake", "The model was not found"],
+    "answer": 1,
+    "explanations": [
+      "A normal finish is reported as `stop`.",
+      "`length` means the model reached its limit, so the text may be incomplete. Raise `num_predict` or ask for something shorter.",
+      "Ollama can't tell you whether an answer is true. It only reports why the writing stopped.",
+      "A missing model gives an HTTP 404 error, not a `done_reason`."
+    ]
+  },
+  {
+    "id": "d01-q4", "type": "choice",
+    "question": "You are building a tool that copies the invoice number out of an email. Which temperature fits best?",
+    "options": ["Low, because the result should be steady", "High, because emails are all different", "It doesn't matter for short answers"],
+    "answer": 0,
+    "explanations": [
+      "There is one right answer, so you want the model's top choice each time. You should still check the result in code.",
+      "Varied input doesn't call for varied output. A high temperature makes odd picks more likely.",
+      "It matters. One wrongly picked token is enough to give you the wrong invoice number."
+    ]
+  },
+  {
+    "id": "d01-q5", "type": "open", "concept": "hallucination",
+    "question": "A teammate says: \"I added 'never make things up' to the prompt, so hallucinations are fixed.\" What would you tell them?",
+    "modelAnswer": "The line may help a little, but the model still produces likely text, and likely is not the same as true. Reliability comes from the app: give the model the real source text, let it say \"I don't know\", check what code can check, show sources, and measure how often it is wrong on a fixed set of questions."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "level": "basic",
+    "question": "How do you get reliable JSON from a language model?",
+    "answer": "Send a schema with the request, using the provider's structured output feature. Parse the reply, then **check it with the same schema** before using it.\n\nAdd what happens when it fails: a limited retry that includes the exact error, and then a clear failure. Asking for JSON in the prompt alone is not enough."
+  },
+  {
+    "level": "intermediate",
+    "question": "If the provider guarantees the schema, why validate again?",
+    "answer": "The reply can be cut off at the token limit, the model or provider can change, and your own rules may go beyond JSON Schema, such as \"the total equals the sum of the lines\".\n\nThe check is cheap and it protects the rest of the program. It's the same reason you validate the body of an HTTP request."
+  },
+  {
+    "level": "scenario",
+    "question": "Your invoice reader passes every schema check, but accounting finds wrong totals. What do you do?",
+    "answer": "Start by saying that **shape is not truth**. Then add checks on the meaning: compare the total with the sum of the lines, and confirm that values such as the invoice number really appear in the document.\n\nSend invoices that fail to a person. Collect the failures in a test set, so you can measure whether a new prompt or model really helps."
+  },
+  {
+    "level": "engineering",
+    "question": "How do you test code that depends on a model's replies?",
+    "answer": "Pass the model call in as a function. In tests, use a pretend model that returns a fixed list of replies: good, wrong shape, not JSON and cut off. Then assert how many calls were made and what was returned.\n\nThese tests are quick and give the same result every time. **Keep them apart from tests of the model's quality**, which need a real model and a set of examples."
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "d05-q1", "type": "code", "concept": "check-ok",
+    "question": "The route answers with status 503 and `{ \"error\": \"busy\" }`. What does this code do?",
+    "code": "try {\n  const response = await fetch(\"/api/chat\", options);\n  const data = await response.json();\n  addAnswer(data.reply);\n} catch {\n  showError();\n}",
+    "options": ["Calls `showError`, because 503 is an error", "Calls `addAnswer(undefined)`, because `fetch` doesn't throw for 503", "Tries the request again", "Calls both functions"],
+    "answer": 1,
+    "explanations": [
+      "`fetch` throws only when no answer arrives. A 503 is an answer.",
+      "The error is read as if it were a reply, so `data.reply` is undefined. Check `response.ok` first.",
+      "`fetch` never repeats a request by itself.",
+      "Nothing throws here, so the `catch` part never runs."
+    ]
+  },
+  {
+    "id": "d05-q2", "type": "choice", "concept": "one-status",
+    "question": "Why is one `status` value better than `isLoading` plus `isError`?",
+    "options": ["It uses less memory", "Two flags allow combinations that make no sense, such as loading and failed together", "React allows only one state value per component", "It makes the request faster"],
+    "answer": 1,
+    "explanations": [
+      "The difference in memory is far too small to matter.",
+      "Two flags have four combinations. A single value can only be one thing at a time.",
+      "A component can have as many state values as you like.",
+      "State has no effect on how fast the model answers."
+    ]
+  },
+  {
+    "id": "d05-q3", "type": "choice", "concept": "ui-vs-model",
+    "question": "`safeValidateUIMessages` accepts a request that contains a `system` message. What should your route do?",
+    "options": ["Trust it, because the SDK checked it", "Refuse it with your own rule about roles", "Convert it to a `user` message", "Pass it on, because `instructions` always wins"],
+    "answer": 1,
+    "explanations": [
+      "The SDK checked the shape. It doesn't know which roles you want to allow.",
+      "Shape and policy are separate decisions. System rules come from your server only.",
+      "You would be passing on text from someone who is already trying something odd. Refusing is clearer and safer.",
+      "Don't count on that. The model may follow either one."
+    ]
+  },
+  {
+    "id": "d05-q4", "type": "choice",
+    "question": "You wrap an AI SDK call in your own code that tries 3 times. The model server is down. How many requests can one question cause?",
+    "options": ["1", "3", "6", "9"],
+    "answer": 3,
+    "explanations": [
+      "Both layers retry, so there will be many more than one.",
+      "That would be true if the SDK didn't retry by itself.",
+      "Layers multiply. They don't add.",
+      "The SDK makes up to 3 requests for each of your 3 attempts. Let one layer do the retrying."
+    ]
+  },
+  {
+    "id": "d05-q5", "type": "open",
+    "question": "Your team asks: \"Should we use the AI SDK, or write our own chat code?\" How do you answer?",
+    "modelAnswer": "It depends on what you need. The SDK gives you streaming, status, stop, retries and tools with little code, and makes it easy to change provider. In return you take on several packages, their updates and some hidden behaviour, such as automatic retries. For one simple feature, a small wrapper of your own may be enough. For chat with tools or several providers, the SDK is probably worth it. Either way, validation, limits and safe errors are still your job."
+  }
+]

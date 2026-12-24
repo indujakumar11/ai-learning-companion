@@ -1,0 +1,11 @@
+/* src/app/globals.css */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6f4; color: #1c2420; font: 1rem/1.5 system-ui, sans-serif; }
+.chat { display: grid; gap: 12px; max-width: 700px; margin: 0 auto; padding: 16px; }
+.chat h1 { margin: 0; font-size: 1.25rem; }
+.chat p { margin: 0 0 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat .user { margin-left: 15%; padding: 8px 12px; border-radius: 10px; background: #dcebe3; }
+.chat [role="alert"] { color: #9c2a1c; }
+.chat form { position: sticky; bottom: 0; display: flex; gap: 8px; padding: 12px 0; background: #f5f6f4; }
+.chat input { flex: 1; min-width: 0; padding: 10px; font: inherit; }
+.chat button { min-height: 44px; padding: 0 16px; font: inherit; }

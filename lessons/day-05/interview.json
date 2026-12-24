@@ -1,0 +1,22 @@
+[
+  {
+    "level": "basic",
+    "question": "Which states does a chat interface need?",
+    "answer": "Ready, waiting, streaming and error. For each, say what the visitor sees and which button makes sense: Send when ready, Stop while the answer arrives, Try again after an error.\n\nMention two details that show experience: **switch off Send while waiting**, and keep the visitor's message when a request fails."
+  },
+  {
+    "level": "intermediate",
+    "question": "What does `useChat` do for you, and what does it leave to you?",
+    "answer": "It keeps the messages, tracks the status, reads the stream, and offers stop and regenerate.\n\nIt leaves the text box to you, and also **everything on the server that matters for safety**: checking roles and sizes, limiting use, choosing the model and writing safe errors. A valid message shape is not the same as an allowed message."
+  },
+  {
+    "level": "scenario",
+    "question": "Users complain that the assistant \"does nothing\" when they press Send. Your logs show normal answers after 40 seconds. What do you change?",
+    "answer": "The system works, but the screen doesn't say so. Show the message at once, show a waiting state straight away, and add a second message if the wait is long. Stream the answer, so that the first words appear early.\n\nThen look for the cause of the 40 seconds: loading the model, a long prompt, or a model that is too large for the machine. **Measure the time to the first word** separately from the total time."
+  },
+  {
+    "level": "engineering",
+    "question": "How would you make it easy to change the model provider?",
+    "answer": "Keep all provider code in one place, behind a small function that takes your own message type and returns your own result type. The rest of the app never sees the provider's formats or error classes. A library such as the AI SDK is one way to do this.\n\nBe honest about the limits: **prompts and answers behave differently between models**, so changing provider also means running your quality tests again."
+  }
+]

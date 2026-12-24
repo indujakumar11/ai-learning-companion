@@ -1,0 +1,56 @@
+[
+  {
+    "id": "d06-q1", "type": "choice", "concept": "what-to-retry",
+    "question": "Which failure is worth retrying automatically?",
+    "options": ["400: the request was wrong", "404: the model isn't downloaded", "503: the server is busy", "The visitor pressed Stop"],
+    "answer": 2,
+    "explanations": [
+      "The same request will be wrong every time. Fix the request.",
+      "It will still be missing in two seconds. Someone has to download it.",
+      "Busy is temporary, so a short wait and another try may work.",
+      "Nobody wants this answer any more. A retry would only waste work."
+    ]
+  },
+  {
+    "id": "d06-q2", "type": "choice", "concept": "one-retry-layer",
+    "question": "A library makes up to 3 attempts. You wrap it in `withRetry` with 3 attempts. The service is down. What is the best fix?",
+    "options": ["Raise your attempts, so it works in the end", "Let only one of the two layers retry", "Remove the waiting time", "Add a third layer in the browser"],
+    "answer": 1,
+    "explanations": [
+      "The service is down. More attempts add load and make people wait longer.",
+      "Layers multiply, so one question causes up to 9 requests. One layer gives you 3, and you can see why.",
+      "Retrying without a pause puts even more pressure on a service in trouble.",
+      "That would make up to 27 requests with three attempts each."
+    ]
+  },
+  {
+    "id": "d06-q3", "type": "code",
+    "question": "Three words are already on the screen when the stream fails. What will the visitor see with this code?",
+    "code": "await withRetry(async () => {\n  for await (const event of chatStream(messages, signal)) {\n    showOnScreen(event.text);\n  }\n}, { shouldRetry: () => true });",
+    "options": ["The answer continues from the fourth word", "The answer starts again after the three words, so text is repeated", "Only an error", "Nothing, because the first three words are removed"],
+    "answer": 1,
+    "explanations": [
+      "The model remembers nothing, so it can't carry on from where it stopped.",
+      "The retry starts a new answer, and its words are added after the old ones. Retry only before the first piece.",
+      "The error is caught by the retry, so the visitor doesn't see it unless every attempt fails.",
+      "Nothing in this code removes text that has already been shown."
+    ]
+  },
+  {
+    "id": "d06-q4", "type": "choice", "concept": "cap-everything",
+    "question": "In a long chat, each answer takes longer than the one before. The questions are all short. Why?",
+    "options": ["The model gets tired", "The whole history is sent and read again on every turn", "The rate limiter slows it down", "The temperature rises as the chat goes on"],
+    "answer": 1,
+    "explanations": [
+      "A model has no state between calls, so it can't wear out.",
+      "Input grows with every turn, and the model reads all of it. Send less history.",
+      "A rate limiter refuses requests. It doesn't make them slower.",
+      "Temperature stays at the value you set, and it doesn't affect speed."
+    ]
+  },
+  {
+    "id": "d06-q5", "type": "open",
+    "question": "Your Stop button hides the answer straight away, but your computer's fan keeps running for another minute. What is wrong, and how do you check the fix?",
+    "modelAnswer": "Stop only changed the screen. The request to the model was never cancelled, so the model is still writing. Stop has to travel the whole way: the browser aborts its fetch, the route notices (through `request.signal` or the stream's `cancel`), and the route aborts its request to the model. To check it, look at the model's side: the stand-in server prints how many words it had sent when it was stopped, and with a real model the load on your computer should drop."
+  }
+]

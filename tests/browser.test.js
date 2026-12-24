@@ -1,0 +1,215 @@
+// Tests the production build in a real browser, under a subpath like GitHub Pages.
+// Run "npm run build" first. Uses the installed Edge or Chrome.
+import { createServer } from 'node:http'
+import { readFile, mkdir } from 'node:fs/promises'
+import { extname, join, normalize } from 'node:path'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { chromium } from 'playwright-core'
+
+const BASE = '/ai-learning-companion/'
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
+const WIDTHS = [360, 390, 430, 768, 1024, 1440]
+const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/8', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
+let server, browser, url
+
+beforeAll(async () => {
+  server = createServer(async (req, res) => {
+    const path = new URL(req.url, 'http://x').pathname
+    try {
+      if (!path.startsWith(BASE)) throw new Error('outside the subpath')
+      const file = join('dist', normalize(path.slice(BASE.length) || 'index.html'))
+      const body = await readFile(file)
+      res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
+    } catch {
+      res.writeHead(404).end()
+    }
+  })
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  url = `http://127.0.0.1:${server.address().port}${BASE}`
+  browser = await chromium.launch({ channel: 'msedge' }).catch(() => chromium.launch({ channel: 'chrome' }))
+  if (process.env.SHOTS) await mkdir(process.env.SHOTS, { recursive: true })
+}, 30000)
+afterAll(async () => {
+  await browser?.close()
+  server?.close()
+})
+
+async function open(options = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options })
+  const page = await context.newPage()
+  page.setDefaultTimeout(5000)
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.location().url) && errors.push(m.text()))
+  return { context, page, errors }
+}
+async function start(page, name = 'Learner 1') {
+  await page.goto(url)
+  await page.getByRole('textbox').fill(name)
+  await page.getByRole('button', { name: /^(Start|Add)$/ }).click()
+  await page.getByRole('link', { name: 'Start learning' }).waitFor()
+}
+const shot = (page, name, fullPage = false) => process.env.SHOTS && page.screenshot({ path: join(process.env.SHOTS, `${name}.png`), fullPage })
+
+describe.concurrent('layout', () => {
+  test.each(WIDTHS)('no sideways scrolling and big enough touch targets at %i px', async (width) => {
+    const { context, page, errors } = await open({ viewport: { width, height: 844 }, hasTouch: width < 1024, isMobile: width < 1024 })
+    await start(page)
+    for (const p of PAGES) {
+      await page.goto(`${url}#/${p}`)
+      await page.locator('h1').first().waitFor()
+      if (p === 'day/1' || p === 'day/6') {
+        await page.getByRole('button', { name: 'Expand all sections' }).click()
+        for (const s of await page.locator('summary').all()) await s.click()
+      }
+      if (p === 'day/6') {
+        for (const b of await page.locator('.step-toggle').all()) if ((await b.getAttribute('aria-expanded')) === 'false') {
+          await b.click()
+          expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+        }
+      }
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      expect(wide, `${p} at ${width}`).toBeLessThanOrEqual(0)
+      const clipped = await page.evaluate(() => [...document.querySelectorAll('main *')].filter((el) => !el.closest('pre, .table-wrap, .sr') && el.getBoundingClientRect().right > innerWidth + 1).map((el) => el.className || el.tagName))
+      expect(clipped, `${p} at ${width}`).toEqual([])
+      if (width < 1024) {
+        const small = await page.evaluate(() => [...document.querySelectorAll('button, .btn, .bar a, .days a, .row, summary')].filter((el) => el.offsetParent && el.getBoundingClientRect().height < 43.5).map((el) => el.textContent))
+        expect(small, `${p} at ${width}`).toEqual([])
+      }
+    }
+    expect(errors).toEqual([])
+    await context.close()
+  }, 40000)
+})
+
+describe.concurrent('learning', () => {
+  test('quiz, bookmark, completion and learner separation all survive a reload', async () => {
+    const { context, page, errors } = await open()
+    await start(page, 'One')
+    await page.goto(`${url}#/day/1/simple-explanation`)
+    await page.locator('#concept-stateless').getByRole('button', { name: 'Save' }).click()
+    await page.goto(`${url}#/day/1/knowledge-check`)
+    const q = page.locator('.question')
+    await q.nth(0).getByRole('button', { name: 'The model needs more training' }).click()
+    await q.nth(0).getByText('Not quite').waitFor()
+    await q.nth(1).getByRole('button', { name: /room for only/ }).click()
+    await q.nth(2).getByRole('button', { name: /cut off/ }).click()
+    await q.nth(3).getByRole('button', { name: /^Low/ }).click()
+    await q.nth(4).getByRole('button', { name: /Compare/ }).click()
+    await q.nth(4).getByRole('button', { name: /main points/ }).click()
+    await page.getByText('4 of 5 correct.').waitFor()
+    await shot(page, 'quiz')
+    await page.getByRole('button', { name: 'Mark as complete' }).click()
+    await page.reload()
+    await page.getByText('4 of 5 correct.').waitFor()
+
+    await page.goto(`${url}#/dashboard`)
+    await page.getByText('1 of 30 days complete').waitFor()
+    await page.getByRole('heading', { name: 'Prompts and tokens' }).waitFor()
+    await page.getByText('The model has no memory').waitFor()
+    await page.getByText('1 quiz answer to review').waitFor()
+    await page.goto(`${url}#/revision`)
+    await page.locator('summary').first().waitFor()
+
+    await page.goto(`${url}#/dashboard`)
+    await page.getByRole('button', { name: 'Switch' }).click()
+    await page.getByRole('textbox').fill('Two')
+    await page.getByRole('button', { name: 'Add' }).click()
+    await page.getByText('0 of 30 days complete').waitFor()
+    await page.getByRole('button', { name: 'Switch' }).click()
+    await page.getByRole('button', { name: 'One' }).click()
+    await page.getByText('1 of 30 days complete').waitFor()
+    expect(errors).toEqual([])
+    await context.close()
+  }, 40000)
+
+  test('resumes at the paragraph where reading stopped', async () => {
+    const { context, page } = await open()
+    await start(page)
+    await page.goto(`${url}#/day/1/how-it-works`)
+    await page.getByText('Why it makes things up').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 60))
+    await page.waitForTimeout(900)
+    await page.goto(`${url}#/dashboard`)
+    await page.getByText('You stopped at “How it works”.').waitFor()
+    await page.reload()
+    await page.getByRole('link', { name: 'Continue learning' }).click()
+    await page.getByText('Why it makes things up').waitFor()
+    await page.waitForTimeout(300)
+    const top = await page.getByText('Why it makes things up').evaluate((el) => el.getBoundingClientRect().top)
+    expect(Math.abs(top)).toBeLessThan(200)
+    await context.close()
+  }, 30000)
+
+  test('a project build carries on at the next unfinished step after a reload', async () => {
+    const { context, page, errors } = await open()
+    await start(page)
+    await page.goto(`${url}#/day/6/project`)
+    await page.getByText('0 of 7 steps done', { exact: false }).waitFor()
+    await page.getByRole('button', { name: 'Done, next step' }).click()
+    await page.getByRole('button', { name: /^2\. Stream from the model/ }).and(page.locator('[aria-expanded="true"]')).waitFor()
+    await page.reload()
+    await page.getByText('1 of 7 steps done', { exact: false }).waitFor()
+    await page.getByRole('button', { name: /^2\. / }).and(page.locator('[aria-expanded="true"]')).waitFor()
+    await page.getByRole('button', { name: /^1\. / }).click()
+    await page.getByRole('button', { name: 'Mark as not done' }).click()
+    await page.getByText('0 of 7 steps done', { exact: false }).waitFor()
+    expect(errors).toEqual([])
+    await context.close()
+  }, 30000)
+
+  test('works by keyboard, and the next button opens the next section', async () => {
+    const { context, page } = await open({ viewport: { width: 1280, height: 800 } })
+    await start(page)
+    await page.goto(`${url}#/day/1`)
+    await page.getByRole('button', { name: 'Next: Simple explanation' }).press('Enter')
+    await page.waitForTimeout(300)
+    expect(await page.evaluate(() => document.activeElement.textContent)).toContain('Simple explanation')
+    await context.close()
+  }, 30000)
+
+  test('blocked storage shows a warning but the lessons still open', async () => {
+    const { context, page } = await open()
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } }))
+    await start(page)
+    await page.getByRole('alert').waitFor()
+    await page.goto(`${url}#/day/1`)
+    await page.getByRole('heading', { name: 'Set up and first call' }).waitFor()
+    await context.close()
+  }, 30000)
+
+  test('a lesson that fails to load can be retried', async () => {
+    const { context, page } = await open()
+    await start(page)
+    await context.setOffline(true)
+    await page.goto(`${url}#/day/1`)
+    await page.getByText('This lesson could not be opened').waitFor()
+    await context.setOffline(false)
+    await page.getByRole('button', { name: 'Try again' }).click()
+    await page.getByRole('heading', { name: 'Set up and first call' }).waitFor()
+    await context.close()
+  }, 30000)
+})
+
+test.runIf(process.env.SHOTS)('screenshots', async () => {
+  const phone = await open({ deviceScaleFactor: 1 })
+  await start(phone.page)
+  await shot(phone.page, 'phone-home', true)
+  await phone.page.goto(`${url}#/day/1/how-it-works`)
+  await phone.page.waitForTimeout(400)
+  await shot(phone.page, 'phone-lesson', true)
+  await phone.page.goto(`${url}#/day/6/project`)
+  await phone.page.waitForTimeout(400)
+  await shot(phone.page, 'phone-build')
+  await phone.page.goto(`${url}#/day/5/simple-explanation`)
+  await phone.page.waitForTimeout(400)
+  await shot(phone.page, 'phone-day5', true)
+  const wide = await open({ viewport: { width: 1366, height: 900 }, colorScheme: 'dark' })
+  await start(wide.page)
+  await wide.page.goto(`${url}#/day/1/build-it`)
+  await wide.page.getByText('What each part does').first().evaluate((el) => el.scrollIntoView({ block: 'end' }))
+  await wide.page.waitForTimeout(400)
+  await shot(wide.page, 'wide-lesson')
+  await wide.page.goto(`${url}#/roadmap`)
+  await wide.page.waitForTimeout(200)
+  await shot(wide.page, 'wide-roadmap')
+}, 40000)

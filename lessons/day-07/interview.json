@@ -1,0 +1,22 @@
+[
+  {
+    "level": "basic",
+    "question": "What can go wrong when you show a model's output on a web page?",
+    "answer": "If you insert it as HTML, it can run code in the visitor's browser. This is **cross-site scripting**. The text can come from a user, or from a document the model read. Links in an answer can also lead people somewhere harmful.\n\nTreat output as untrusted: draw it as text or as a small set of safe elements. If you must allow HTML, use a well-tested sanitiser."
+  },
+  {
+    "level": "intermediate",
+    "question": "How do you handle an error in the middle of a streamed answer?",
+    "answer": "The 200 status has already been sent, so send an **error event inside the stream**. The browser keeps the text it has, shows a safe message and offers to try again.\n\nDon't retry automatically at that point, because the answer would start again and the text would be repeated. Also treat a stream that ends **without** a done event as a failure."
+  },
+  {
+    "level": "scenario",
+    "question": "Your chat works well on one server. The company now runs it on ten. What breaks?",
+    "answer": "The rate limiter and the daily budget are in memory, so each server counts separately. A visitor could get up to ten times the limit, and every restart resets it.\n\nMove the counters to a **shared store** such as Redis, using operations that can't be disturbed by two requests at once. The chats are not affected, because they live in each visitor's browser."
+  },
+  {
+    "level": "engineering",
+    "question": "How did you test this project, and what did you not test?",
+    "answer": "Describe the levels: unit tests for the parts that are easy to get wrong, and a smoke test of the running app against a **stand-in model server that fails on demand**. Say that you broke the code on purpose to see the tests fail.\n\nThen say what is missing, without being asked: answer quality, heavy use, other browsers. **Knowing the limits of your tests** often impresses more than the tests do."
+  }
+]

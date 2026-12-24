@@ -1,0 +1,56 @@
+[
+  {
+    "id": "d07-q1", "type": "choice", "concept": "two-phases",
+    "question": "Why does the route wait for the first piece from the model before it starts its own reply?",
+    "options": ["To make the answer faster", "So that early failures can still have a proper status code", "Because React needs the first word", "To save tokens"],
+    "answer": 1,
+    "explanations": [
+      "Waiting doesn't speed anything up. The first word arrives at the same moment either way.",
+      "Once the reply has started, the status is already 200. Waiting lets a missing or busy model give an honest 500 or 503.",
+      "React can show an empty answer without any trouble.",
+      "The model writes the same number of tokens."
+    ]
+  },
+  {
+    "id": "d07-q2", "type": "code", "concept": "output-is-data",
+    "question": "The model's answer contains `<img src=x onerror=\"steal()\">`. Which line is dangerous?",
+    "code": "A  <p>{answer}</p>\nB  <p dangerouslySetInnerHTML={{ __html: answer }} />\nC  <pre><code>{answer}</code></pre>",
+    "options": ["A", "B", "C", "All three"],
+    "answer": 1,
+    "explanations": [
+      "React turns the text into characters, so the visitor sees the tag and nothing runs.",
+      "This inserts the answer as real HTML. The image fails to load, and `steal()` runs.",
+      "This is React text as well, inside a code block. Nothing runs.",
+      "Only one of them skips React's protection."
+    ]
+  },
+  {
+    "id": "d07-q3", "type": "choice", "concept": "cancel-chain",
+    "question": "Someone closes the tab in the middle of a long answer. What should happen?",
+    "options": ["The model finishes, so the answer can be saved", "The route notices and aborts its request to the model", "Nothing, because the browser is gone", "The route retries the request"],
+    "answer": 1,
+    "explanations": [
+      "This app has nowhere to save it, so the work would be wasted.",
+      "Closing the tab ends the request. That cancels your stream, and your stream cancels the model.",
+      "The browser is gone, but the model doesn't know that until your route tells it.",
+      "Nobody is waiting for it. A retry would double the waste."
+    ]
+  },
+  {
+    "id": "d07-q4", "type": "choice", "concept": "honest-tests",
+    "question": "All five tests pass. What have you proved?",
+    "options": ["The model gives good answers", "The app has no bugs", "These parts of your code behave as the tests expect", "The app will work for thousands of users"],
+    "answer": 2,
+    "explanations": [
+      "No test called a model. You need real questions and a way to judge the answers.",
+      "Tests cover only the cases you thought of.",
+      "That is a useful claim, and an honest one. Write the rest under Limits.",
+      "Nothing here measures heavy use, and the limits are kept in one server's memory."
+    ]
+  },
+  {
+    "id": "d07-q5", "type": "open",
+    "question": "In an interview: \"Walk me through what happens when I press Send in your chat.\" Answer in about one minute.",
+    "modelAnswer": "The browser shows my message and sends the newest messages to my route. The route checks the size, the JSON and the shape, then the rate limit and the daily budget. It trims the history and calls the model, and waits for the first piece, so that an early failure can still have a proper status. Then it streams small events: text, done or error. The browser joins the pieces into whole lines and adds the text to the screen. At the end it shows the token counts and saves the chat. If I press Stop, the cancel goes from the browser through the route to the model."
+  }
+]

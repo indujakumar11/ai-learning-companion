@@ -1,0 +1,22 @@
+[
+  {
+    "level": "basic",
+    "question": "Why shouldn't a React app call an AI provider directly from the browser?",
+    "answer": "Everything in the browser is visible and can be changed. A direct call would show the **API key** to every visitor, and your rules and limits could be bypassed.\n\nThe browser should call your server. The server checks the request, adds the system rules, applies limits and then calls the provider. This holds for a local model too, because Ollama has no password by default."
+  },
+  {
+    "level": "intermediate",
+    "question": "How does a streamed answer travel from the model to the screen?",
+    "answer": "There are two hops. The model server sends small pieces to your route, for example as **NDJSON**, one JSON document per line. Your route passes them to the browser in a streamed response. The browser reads the body piece by piece and adds the text to its state.\n\nMention the trap: pieces don't match lines or even characters, so both readers must keep the unfinished part until the rest arrives."
+  },
+  {
+    "level": "scenario",
+    "question": "Streaming works on your machine, but in production the answer appears all at once. Where do you look?",
+    "answer": "Something is collecting the pieces. Check each hop: does your route read the whole reply before it sends anything? Is a **proxy, a CDN or compression** holding the response back?\n\nTest the route directly with a tool that prints pieces as they arrive, first on the server and then from outside. The place where the pieces turn into one block is the cause."
+  },
+  {
+    "level": "engineering",
+    "question": "How do you design error handling for a route that calls a model?",
+    "answer": "Turn every failure into a small set of kinds: bad request, busy, timeout, not reachable, our own fault. Map each kind to a status and a **safe message** in one place.\n\nLog the original error on the server, without the visitor's private text. Treat a visitor who left as a separate case, because it isn't a failure. Then test every kind with a stand-in server that fails on demand."
+  }
+]

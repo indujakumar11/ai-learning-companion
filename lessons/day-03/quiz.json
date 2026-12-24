@@ -1,0 +1,56 @@
+[
+  {
+    "id": "d03-q1", "type": "code", "concept": "one-schema",
+    "question": "The model replies `{\"urgency\": \"high\"}`. What happens on the last line?",
+    "code": "type Ticket = { urgency: number };\nconst ticket = JSON.parse(reply) as Ticket;\nconsole.log(ticket.urgency + 1);",
+    "options": ["TypeScript throws an error when the program runs", "It prints `high1`", "It prints `NaN` because the value is converted", "`JSON.parse` refuses the reply"],
+    "answer": 1,
+    "explanations": [
+      "Types are removed before the program runs, so there is nothing left to throw.",
+      "`as Ticket` checks nothing. The value is still text, so `+ 1` joins the two together.",
+      "Nothing converts the value. Text plus a number gives joined text.",
+      "The reply is valid JSON. `JSON.parse` knows nothing about your type."
+    ]
+  },
+  {
+    "id": "d03-q2", "type": "choice", "concept": "bounded-retry",
+    "question": "A reply fails the check with `doneReason: \"length\"`. What should you do?",
+    "options": ["Send the same request again", "Raise the output limit or ask for less data", "Keep retrying until it works", "Remove the schema"],
+    "answer": 1,
+    "explanations": [
+      "The same limit will probably cut it off in the same place.",
+      "The reply ran out of room, so it needs more room or less to write.",
+      "Every retry needs a limit. This loop might never end.",
+      "Then you would accept half a document. The check did its job."
+    ]
+  },
+  {
+    "id": "d03-q3", "type": "choice", "concept": "shape-not-truth",
+    "question": "`safeParse` returns `success: true` for `{ \"customer_email\": \"sam@example.com\" }`, but the ticket contains no email address. What does this show?",
+    "options": ["Zod has a bug", "The schema checks form, and the value was made up", "The temperature was zero", "The JSON was not valid"],
+    "answer": 1,
+    "explanations": [
+      "Zod did exactly what was asked: the value is a string, as the schema requires.",
+      "A likely-looking address has the right shape. Search for it in the original ticket, and allow `null` in the schema.",
+      "Temperature doesn't decide whether a value is true. Models make things up at any setting.",
+      "If the JSON were not valid, the check would never have been reached."
+    ]
+  },
+  {
+    "id": "d03-q4", "type": "choice",
+    "question": "Some tickets have no email address. Which field is the best design?",
+    "options": ["`z.string()`", "`z.string().optional()`", "`z.string().nullable()`", "`z.any()`"],
+    "answer": 2,
+    "explanations": [
+      "The model must write some text, so it may invent an address.",
+      "This works, but a missing field could mean \"no address\" or \"the model forgot\". You can't tell which.",
+      "The model must include the field and can say `null`, which clearly means \"there is none\".",
+      "That accepts anything at all, so you lose both the check and the type."
+    ]
+  },
+  {
+    "id": "d03-q5", "type": "open",
+    "question": "`askForJson` receives the function that calls the model as an argument, instead of importing `chat`. Why is that useful?",
+    "modelAnswer": "A test can pass in a pretend model that returns bad JSON, a wrong value or a cut-off reply on demand. You can then prove that the retry and the limit work, quickly and with the same result every time. It also makes it easy to switch to another provider later."
+  }
+]

@@ -1,0 +1,650 @@
+{
+ "source": {
+  "title": "From React Developer to AI-Assisted Developer (Ollama Edition)",
+  "pages": 1066,
+  "planChapter": 43,
+  "planPages": [
+   1052,
+   1053
+  ]
+ },
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Build with an LLM in React",
+   "days": [
+    1,
+    7
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "RAG",
+   "days": [
+    8,
+    14
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Agents, security, AI-assisted dev",
+   "days": [
+    15,
+    21
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Interviews and applying",
+   "days": [
+    22,
+    30
+   ]
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "focus": "Set up and first call",
+   "week": 1,
+   "task": "Install Node 22 and Ollama, run ollama pull qwen3:8b, make a project, run one local call through the wrapper",
+   "read": [
+    1,
+    2
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 2,
+   "focus": "Prompts and tokens",
+   "week": 1,
+   "task": "Write 5 prompts, count tokens, note the cost of each",
+   "read": [
+    3
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 3,
+   "focus": "Structured output",
+   "week": 1,
+   "task": "Return JSON checked by zod, handle a bad reply",
+   "read": [
+    4
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 4,
+   "focus": "Server route",
+   "week": 1,
+   "task": "A Next.js route that calls the model; Ollama and its address stay on the server",
+   "read": [
+    5,
+    6
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 5,
+   "focus": "Chat UI",
+   "week": 1,
+   "task": "A chat component with loading and error states",
+   "read": [
+    7
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 6,
+   "focus": "Streaming chat",
+   "week": 1,
+   "task": "Stream tokens to the page; add a stop button",
+   "read": [
+    8,
+    9
+   ],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 7,
+   "focus": "Project 1",
+   "week": 1,
+   "task": "Finish the streaming chat. Write its README (5 headings) and 5 tests",
+   "read": [
+    27
+   ],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 8,
+   "focus": "Embeddings",
+   "week": 2,
+   "task": "Embed 20 short texts, find the nearest by cosine",
+   "read": [
+    10
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 9,
+   "focus": "Chunking",
+   "week": 2,
+   "task": "Chunk a document by headings; look at 10 chunks by eye",
+   "read": [
+    11
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 10,
+   "focus": "Storing vectors",
+   "week": 2,
+   "task": "Store vectors (in memory or pgvector); search them",
+   "read": [
+    12
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 11,
+   "focus": "Retrieval and citations",
+   "week": 2,
+   "task": "Build the prompt from chunks; show the source for each answer",
+   "read": [
+    13
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 12,
+   "focus": "Better search",
+   "week": 2,
+   "task": "Add keyword search and one metadata filter",
+   "read": [
+    14,
+    15
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 13,
+   "focus": "Project 2",
+   "week": 2,
+   "task": "Chat with PDFs: upload, chunk, search, answer with page numbers",
+   "read": [
+    28
+   ],
+   "skim": [
+    16,
+    29
+   ],
+   "hours": 4
+  },
+  {
+   "day": 14,
+   "focus": "Evaluate",
+   "week": 2,
+   "task": "Write 30 test questions; measure recall@3; list 3 failures and fix one",
+   "read": [
+    17,
+    18
+   ],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 15,
+   "focus": "Tool calling",
+   "week": 3,
+   "task": "One read-only tool; run the loop with a step limit",
+   "read": [
+    19
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 16,
+   "focus": "Simple agents",
+   "week": 3,
+   "task": "A two-step workflow with a hard stop",
+   "read": [
+    20
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 17,
+   "focus": "Guardrails",
+   "week": 3,
+   "task": "Add input limits and output checks to project 2",
+   "read": [
+    21
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 18,
+   "focus": "Prompt injection",
+   "week": 3,
+   "task": "Plant a hostile instruction in a PDF; show how your app handles it",
+   "read": [
+    22
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 19,
+   "focus": "AI coding tools",
+   "week": 3,
+   "task": "Write a spec, let a tool draft, review the diff line by line",
+   "read": [
+    23,
+    24
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 20,
+   "focus": "Tests and trust",
+   "week": 3,
+   "task": "Add tests to project 2; find one thing an AI tool got wrong",
+   "read": [
+    25,
+    26
+   ],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 21,
+   "focus": "Project 3",
+   "week": 3,
+   "task": "Pick ONE: tool-calling support agent or structured extraction. Build it small",
+   "read": [
+    30,
+    31
+   ],
+   "skim": [
+    32,
+    33,
+    34,
+    35,
+    36
+   ],
+   "hours": 4
+  },
+  {
+   "day": 22,
+   "focus": "Polish projects",
+   "week": 4,
+   "task": "READMEs with Limits, .env.example, recorded demo, history scan for keys",
+   "read": [
+    42
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 23,
+   "focus": "Interview: fundamentals",
+   "week": 4,
+   "task": "Answer 10 questions aloud; time yourself",
+   "read": [
+    37
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 24,
+   "focus": "Interview: RAG",
+   "week": 4,
+   "task": "Answer 10 RAG questions aloud; draw the pipeline from memory",
+   "read": [
+    38
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 25,
+   "focus": "Interview: agents and security",
+   "week": 4,
+   "task": "Answer 10 questions aloud; explain the three dangerous capabilities",
+   "read": [
+    39
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 26,
+   "focus": "Interview: AI-assisted dev",
+   "week": 4,
+   "task": "Answer 10 questions; review a diff aloud",
+   "read": [
+    40
+   ],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 27,
+   "focus": "System design",
+   "week": 4,
+   "task": "Draw 3 designs without notes and explain each in 2 minutes",
+   "read": [
+    41
+   ],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 28,
+   "focus": "Mock interview",
+   "week": 4,
+   "task": "A friend asks 15 random questions and 1 design question. Note every stumble",
+   "read": [],
+   "skim": [],
+   "hours": 4
+  },
+  {
+   "day": 29,
+   "focus": "Fix the gaps",
+   "week": 4,
+   "task": "Re-read the chapters behind your stumbles; redo those answers",
+   "read": [],
+   "skim": [],
+   "hours": 1.5
+  },
+  {
+   "day": 30,
+   "focus": "Apply",
+   "week": 4,
+   "task": "Update résumé, LinkedIn and GitHub; send your first 5 applications",
+   "read": [
+    43
+   ],
+   "skim": [],
+   "hours": 1.5
+  }
+ ],
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "How LLMs work",
+   "startPage": 9,
+   "endPage": 20
+  },
+  {
+   "chapter": 2,
+   "title": "Setup: Ollama, your project and security",
+   "startPage": 21,
+   "endPage": 37
+  },
+  {
+   "chapter": 3,
+   "title": "Prompt engineering",
+   "startPage": 38,
+   "endPage": 50
+  },
+  {
+   "chapter": 4,
+   "title": "Structured output with Zod",
+   "startPage": 51,
+   "endPage": 64
+  },
+  {
+   "chapter": 5,
+   "title": "Your first backend route",
+   "startPage": 65,
+   "endPage": 79
+  },
+  {
+   "chapter": 6,
+   "title": "Streaming",
+   "startPage": 80,
+   "endPage": 95
+  },
+  {
+   "chapter": 7,
+   "title": "Vercel AI SDK and chat UI",
+   "startPage": 96,
+   "endPage": 107
+  },
+  {
+   "chapter": 8,
+   "title": "Errors, retries and rate limits",
+   "startPage": 108,
+   "endPage": 129
+  },
+  {
+   "chapter": 9,
+   "title": "Cost control",
+   "startPage": 130,
+   "endPage": 154
+  },
+  {
+   "chapter": 10,
+   "title": "Embeddings and similarity",
+   "startPage": 155,
+   "endPage": 175
+  },
+  {
+   "chapter": 11,
+   "title": "Chunking",
+   "startPage": 176,
+   "endPage": 192
+  },
+  {
+   "chapter": 12,
+   "title": "Storing vectors with Postgres and pgvector",
+   "startPage": 193,
+   "endPage": 213
+  },
+  {
+   "chapter": 13,
+   "title": "Retrieval, prompt assembly and citations",
+   "startPage": 214,
+   "endPage": 232
+  },
+  {
+   "chapter": 14,
+   "title": "Hybrid search and reranking",
+   "startPage": 233,
+   "endPage": 256
+  },
+  {
+   "chapter": 15,
+   "title": "Query rewriting and metadata filters",
+   "startPage": 257,
+   "endPage": 277
+  },
+  {
+   "chapter": 16,
+   "title": "RAG vs fine-tuning vs long context",
+   "startPage": 278,
+   "endPage": 291
+  },
+  {
+   "chapter": 17,
+   "title": "Evaluating RAG",
+   "startPage": 292,
+   "endPage": 314
+  },
+  {
+   "chapter": 18,
+   "title": "Common RAG failures and debugging",
+   "startPage": 315,
+   "endPage": 335
+  },
+  {
+   "chapter": 19,
+   "title": "Tool calling",
+   "startPage": 336,
+   "endPage": 365
+  },
+  {
+   "chapter": 20,
+   "title": "Simple agents and multi-step workflows",
+   "startPage": 366,
+   "endPage": 398
+  },
+  {
+   "chapter": 21,
+   "title": "Guardrails",
+   "startPage": 399,
+   "endPage": 425
+  },
+  {
+   "chapter": 22,
+   "title": "Prompt injection and LLM security",
+   "startPage": 426,
+   "endPage": 451
+  },
+  {
+   "chapter": 23,
+   "title": "Claude Code, Cursor and Copilot",
+   "startPage": 452,
+   "endPage": 472
+  },
+  {
+   "chapter": 24,
+   "title": "Spec-first prompting and reviewing diffs",
+   "startPage": 473,
+   "endPage": 495
+  },
+  {
+   "chapter": 25,
+   "title": "AI-written tests and debugging with AI",
+   "startPage": 496,
+   "endPage": 522
+  },
+  {
+   "chapter": 26,
+   "title": "What not to trust",
+   "startPage": 523,
+   "endPage": 542
+  },
+  {
+   "chapter": 27,
+   "title": "Project 1: A streaming chat app",
+   "startPage": 543,
+   "endPage": 596
+  },
+  {
+   "chapter": 28,
+   "title": "Project 2: Chat with your PDFs (auth and citations)",
+   "startPage": 596,
+   "endPage": 668
+  },
+  {
+   "chapter": 29,
+   "title": "Project 3: A domain RAG assistant (hybrid search and reranking)",
+   "startPage": 669,
+   "endPage": 731
+  },
+  {
+   "chapter": 30,
+   "title": "Project 4: A tool-calling support agent",
+   "startPage": 732,
+   "endPage": 811
+  },
+  {
+   "chapter": 31,
+   "title": "Project 5: A structured data extraction app",
+   "startPage": 812,
+   "endPage": 877
+  },
+  {
+   "chapter": 32,
+   "title": "Use case: Customer support",
+   "startPage": 878,
+   "endPage": 892
+  },
+  {
+   "chapter": 33,
+   "title": "Use case: Internal knowledge base",
+   "startPage": 893,
+   "endPage": 904
+  },
+  {
+   "chapter": 34,
+   "title": "Use case: Legal and HR Q&A",
+   "startPage": 905,
+   "endPage": 917
+  },
+  {
+   "chapter": 35,
+   "title": "Use case: Code search",
+   "startPage": 918,
+   "endPage": 933
+  },
+  {
+   "chapter": 36,
+   "title": "Use case: Sales assistants",
+   "startPage": 934,
+   "endPage": 952
+  },
+  {
+   "chapter": 37,
+   "title": "Fundamentals and prompting: 30 interview questions",
+   "startPage": 953,
+   "endPage": 967
+  },
+  {
+   "chapter": 38,
+   "title": "RAG interview questions (30)",
+   "startPage": 968,
+   "endPage": 984
+  },
+  {
+   "chapter": 39,
+   "title": "Agents and security interview questions (20)",
+   "startPage": 985,
+   "endPage": 999
+  },
+  {
+   "chapter": 40,
+   "title": "AI-assisted development and behavioural questions (20)",
+   "startPage": 1000,
+   "endPage": 1014
+  },
+  {
+   "chapter": 41,
+   "title": "System design walkthroughs (10)",
+   "startPage": 1015,
+   "endPage": 1035
+  },
+  {
+   "chapter": 42,
+   "title": "Presenting yourself",
+   "startPage": 1036,
+   "endPage": 1049
+  },
+  {
+   "chapter": 43,
+   "title": "The 30-day plan and checklist",
+   "startPage": 1050,
+   "endPage": 1066
+  }
+ ]
+}

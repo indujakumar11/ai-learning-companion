@@ -1,0 +1,27 @@
+[
+  {
+    "level": "basic",
+    "question": "What is a token, and why should a developer care?",
+    "answer": "A token is a small piece of text that a model reads or writes, often a short word or part of a longer one.\n\nDevelopers care because **limits, speed and price are all measured in tokens**. A good answer adds that counts differ between models, so you estimate while planning and read the real count from the reply."
+  },
+  {
+    "level": "intermediate",
+    "question": "Why does a chatbot resend the conversation on every request?",
+    "answer": "The model is stateless: nothing is kept between calls. The app owns the history and sends the relevant part each time.\n\nThen name the cost. **Input grows with every turn**, so chats get slower and eventually don't fit. You need a plan, such as dropping old messages or summarising them."
+  },
+  {
+    "level": "scenario",
+    "question": "After about 30 messages, users say the assistant ignores what they said at the start. What do you check?",
+    "answer": "First look at the **exact input** sent for a bad answer. If the early messages are missing, find out what removed them: your own trimming code, or a context window that is too small.\n\nPossible fixes are keeping the first message and the system rules, summarising older messages, or using a larger window. Mention that a larger window needs more memory and gives slower answers."
+  },
+  {
+    "level": "engineering",
+    "question": "A local model answers very slowly. How do you find out why?",
+    "answer": "Separate the first call from later ones, because the first includes **loading the model into memory**. Then check whether the model is too large for the computer, whether the graphics card is being used, how long the input and output are, and whether the model is writing out its reasoning first.\n\nChange one thing at a time, and measure with the same prompt."
+  },
+  {
+    "level": "engineering",
+    "question": "How do you keep a paid provider's API key safe in a web app?",
+    "answer": "Only server code reads the key, from an environment variable that is never committed to Git. The browser calls your server, and your server calls the provider.\n\nIn Next.js, never use the `NEXT_PUBLIC_` prefix for a secret, because it copies the value into the code sent to browsers. If a key leaks, **revoke it first**, then create a new one."
+  }
+]

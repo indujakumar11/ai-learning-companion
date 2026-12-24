@@ -1,0 +1,57 @@
+[
+  {
+    "id": "d04-q1", "type": "choice", "concept": "route-boundary",
+    "question": "Ollama needs no API key. Why should the browser still go through your route?",
+    "options": ["Next.js can't make requests from the browser", "The route keeps the address, rules and limits where visitors can't change them", "The route makes the model faster", "Browsers can't read JSON from Ollama"],
+    "answer": 1,
+    "explanations": [
+      "Browser code can use `fetch` perfectly well. That is what makes the mistake easy to make.",
+      "Anything in the browser can be read and changed. Only the server can enforce a rule.",
+      "It adds a small step. The benefit is control, not speed.",
+      "Browsers read JSON without trouble. The problem is who is in control."
+    ]
+  },
+  {
+    "id": "d04-q2", "type": "code",
+    "question": "What can a visitor do with this route?",
+    "code": "const { messages } = await request.json();\nconst reply = await chat(messages, request.signal);",
+    "options": ["Nothing unusual, because the chat screen sends tidy messages", "Send their own system message, or thousands of very long messages", "Read your .env.local file", "Change the route's code"],
+    "answer": 1,
+    "explanations": [
+      "Nobody has to use your chat screen. Anyone can send a request with a script.",
+      "Nothing checks the roles, the number of messages or their length. Use a schema first.",
+      "Environment files aren't exposed by this code. The danger is the unchecked input.",
+      "A request can't change your code. It can only take advantage of what the code allows."
+    ]
+  },
+  {
+    "id": "d04-q3", "type": "choice", "concept": "safe-errors",
+    "question": "Ollama replies `model 'qwen3:8b' not found`. What should the visitor receive?",
+    "options": ["The same text, so they can report it", "A 200 with an empty answer", "A 500 with a general message, while the details go to the log", "A 400, because their request failed"],
+    "answer": 2,
+    "explanations": [
+      "They can't fix it, and it tells strangers about your setup.",
+      "That hides the failure. The screen would show an empty reply with no explanation.",
+      "The fault is on your side and only you can fix it, so you get the details and they get a clear, safe message.",
+      "400 means the sender made a mistake. This visitor did nothing wrong."
+    ]
+  },
+  {
+    "id": "d04-q4", "type": "code", "concept": "stream-pieces",
+    "question": "This works on your laptop, then sometimes crashes for real visitors. Why?",
+    "code": "const { value } = await reader.read();\nconst data = JSON.parse(decoder.decode(value));",
+    "options": ["JSON can't be streamed", "One read may hold half a line, or several lines", "The decoder only works on a server", "The model sent the wrong answer"],
+    "answer": 1,
+    "explanations": [
+      "It can. NDJSON sends one complete JSON document per line.",
+      "The network cuts the bytes wherever it likes. Collect whole lines first, and decode with `{ stream: true }`.",
+      "`TextDecoder` works in browsers and in Node.",
+      "The content isn't the problem. The code parses an incomplete piece of it."
+    ]
+  },
+  {
+    "id": "d04-q5", "type": "open", "concept": "first-token",
+    "question": "A manager says: \"Let's add streaming, then answers will be twice as fast.\" What would you say?",
+    "modelAnswer": "Streaming doesn't make the model write faster, so the full answer takes about the same time. It cuts the wait for the first words, so the app feels faster, and people can start reading or press Stop early. To make the whole answer faster, use a smaller model, a shorter prompt or a shorter answer."
+  }
+]

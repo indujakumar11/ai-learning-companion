@@ -1,0 +1,27 @@
+[
+  {
+    "level": "basic",
+    "question": "What is exponential backoff with jitter, and why use both?",
+    "answer": "**Backoff** makes the wait grow after each failure, usually doubling, which gives a struggling service time to recover. **Jitter** makes each wait random, so that many clients don't all return at the same moment.\n\nAdd the two limits: a longest wait, and a maximum number of attempts."
+  },
+  {
+    "level": "intermediate",
+    "question": "What is a circuit breaker, and when would you use one?",
+    "answer": "It counts failures in a row. After a set number it opens and **fails at once**, without calling the service. After a pause it allows a trial call. Success closes it, and failure opens it again.\n\nUse it when a service is slow to fail and many requests depend on it. Count only the service's own failures, never bad requests from users."
+  },
+  {
+    "level": "intermediate",
+    "question": "What is prompt caching, and when does it not help?",
+    "answer": "Some paid providers store the processed beginning of a prompt for a short time. A later request with **exactly the same beginning** reads that part at a lower price, and often faster.\n\nIt doesn't help when prompts are short, rarely repeated, or start with something that changes, such as the date. Writing to the cache can cost extra, so a prefix that is used once may cost more, not less."
+  },
+  {
+    "level": "scenario",
+    "question": "Your AI bill doubled this month, but traffic didn't. Where do you look?",
+    "answer": "Start with the usage logs, grouped by feature and by model. Then check what changed: **input per call** (longer history, longer system rules), **output per call** (a missing limit, or thinking switched on), the number of retries, a different model, or caching that stopped working after a prompt was edited.\n\nAlso look for a few callers with very high use. Afterwards, add an alert so that you hear about it in days, not at the end of the month."
+  },
+  {
+    "level": "engineering",
+    "question": "How do you stop users from running up your AI costs?",
+    "answer": "Use several limits, with the cheap ones first: size and shape, a rate limit per user, a daily budget with a cautious estimate **before** the call, and an output limit. Cancel the model call when the user leaves. Log tokens and time for every call.\n\nThen name the weak point: counters in memory don't work across several servers, so real products keep them in a shared store. With a paid provider, set a spending limit in their console as well."
+  }
+]
