@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is tool calling, and who runs the tool?",
+    "answer": "You describe functions to a model. When it needs one, it replies with a **request**: a name and an input. **Your code** checks the request, runs the function and sends back the result. The model then writes its answer.\n\nThe model itself never runs anything." },
+  { "level": "intermediate", "question": "How do you write a good tool description?",
+    "answer": "I say what the tool does, **when to use it and when not to**, what the input means with an example, and what comes back. If two tools are similar, each one points to the other.\n\nThen I test it with real questions and look at which tool was chosen. Fewer tools with clear differences usually work better than many similar ones." },
+  { "level": "scenario", "question": "Your agent calls the same tool over and over with the same input. What do you check?",
+    "answer": "First, whether the model **sees the result**: its own request and the tool's answer must both be in the next request. Then I read the result as the model does. An empty list or a vague error invites another try, so \"This customer has no order A9\" is better than `null`.\n\nIn any case, the loop needs a hard limit, and I'd log each step so that I can see the pattern." },
+  { "level": "engineering", "question": "How do you make tools safe in a product with many users?",
+    "answer": "The user's identity comes from the **session** and is built into the tool, never an input. Inputs are checked with a strict schema. Each tool does one small thing with the **least rights** it needs. Tools that change something need approval.\n\nI limit turns, time and result size, keep crash details in my logs, record every call, and test that one user can't reach another's data. I also break that check once, to be sure that the test notices." }
+]

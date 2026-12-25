@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core'
 const BASE = '/ai-learning-companion/'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
 const WIDTHS = [360, 390, 430, 768, 1024, 1440]
-const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/16', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
+const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/30', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
 let server, browser, url
 
 beforeAll(async () => {
@@ -32,7 +32,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close()
   server?.close()
-})
+}, 30000)
 
 async function open(options = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options })
@@ -58,14 +58,19 @@ describe.concurrent('layout', () => {
     for (const p of PAGES) {
       await page.goto(`${url}#/${p}`)
       await page.locator('h1').first().waitFor()
-      if (['day/1', 'day/6', 'day/13'].includes(p)) {
+      if (['day/1', 'day/6', 'day/13', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/21'].includes(p)) {
         await page.getByRole('button', { name: 'Expand all sections' }).click()
-        for (const s of await page.locator('summary').all()) await s.click()
+        await page.locator('summary').evaluateAll((all) => all.forEach((el) => el.click()))
+        expect(await page.locator('details:not([open])').count(), `${p}: everything is open`).toBe(0)
       }
       if (p === 'day/6' || p.endsWith('/project')) {
-        for (const b of await page.locator('.step-toggle').all()) if ((await b.getAttribute('aria-expanded')) === 'false') {
-          await b.click()
-          expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+        const choices = await page.locator('.tracks input').all()
+        for (const choice of choices.length ? choices : [null]) {
+          await choice?.check()
+          for (const b of await page.locator('.step-toggle').all()) if ((await b.getAttribute('aria-expanded')) === 'false') {
+            await b.click()
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+          }
         }
       }
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -79,7 +84,7 @@ describe.concurrent('layout', () => {
     }
     expect(errors).toEqual([])
     await context.close()
-  }, 40000)
+  }, 90000)
 })
 
 describe.concurrent('learning', () => {
@@ -119,6 +124,24 @@ describe.concurrent('learning', () => {
     await page.getByRole('button', { name: 'Switch' }).click()
     await page.getByRole('button', { name: 'One' }).click()
     await page.getByText('1 of 30 days complete').waitFor()
+    expect(errors).toEqual([])
+    await context.close()
+  }, 40000)
+
+  test('a project with a choice remembers it, and shows only its own steps', async () => {
+    const { context, page, errors } = await open()
+    await start(page)
+    await page.goto(`${url}#/day/21/project`)
+    await page.getByRole('radio', { name: /Support agent/ }).waitFor()
+    expect(await page.locator('.step-toggle').count()).toBe(0)
+    await page.getByRole('radio', { name: /Invoice reader/ }).check()
+    await page.getByText('0 of 5 steps done').waitFor()
+    await page.getByRole('button', { name: 'Done, next step' }).click()
+    await page.getByText('1 of 5 steps done').waitFor()
+    await page.reload()
+    await page.getByText('1 of 5 steps done').waitFor()
+    expect(await page.getByRole('radio', { name: /Invoice reader/ }).isChecked()).toBe(true)
+    await shot(page, 'project-choice')
     expect(errors).toEqual([])
     await context.close()
   }, 40000)

@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What makes a good test?",
+    "answer": "It **fails when the code is wrong**, and only then. It has exact expected values, checks limits and bad input, and its name says what is broken.\n\nIt controls time and network, so the result is always the same. And it checks what the function promises, not how it works inside." },
+  { "level": "intermediate", "question": "What is the difference between coverage and mutation testing?",
+    "answer": "**Coverage** shows which lines ran. It says nothing about whether the result was checked.\n\n**Mutation testing** makes small mistakes in the code and looks whether a test fails. Survivors show real gaps.\n\nIt's slower, so I use it for important files, such as calculations and permissions. 100% isn't the goal, because some changes make no difference." },
+  { "level": "scenario", "question": "A feature worked two weeks ago. Since then, there have been 80 commits. How do you find the cause?",
+    "answer": "First I write a small command that **fails when the bug is there**. Then I use `git bisect` with one good and one bad commit. It halves the range each time, so 80 commits need about seven runs.\n\nI read the commit that it finds and explain the cause with a concrete value. I repair it with the smallest change, and keep the command as a regression test." },
+  { "level": "engineering", "question": "How do you prevent AI-written code from lowering the quality of a project?",
+    "answer": "**Before:** a spec with examples, small tasks, expected values that people have worked out.\n\n**Automatic:** types, lint, tests, a check for new dependencies and a security scan run for every change. For important files, mutation testing too.\n\n**People:** a review with extra care for login, payment and deletion. A scanner can't see a **missing** permission check. Nobody merges code that they can't explain.\n\n**Afterwards:** we collect mistakes with the way we noticed them. If one kind comes back, we build a check for it." }
+]

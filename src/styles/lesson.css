@@ -112,6 +112,11 @@ textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--edge); borde
   .toc [aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 650; }
 }
 
+.tracks { display: grid; gap: 8px; margin: 16px 0; padding: 0; border: 0; min-width: 0; }
+.tracks legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.tracks label { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.tracks label:has(:checked) { border-color: var(--accent); }
+.tracks input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
 .steps { margin-top: 12px; padding: 0; list-style: none; }
 .steps > li { border-top: 1px solid var(--line); }
 .step-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: none; font-size: 1.0625rem; font-weight: 600; text-align: left; scroll-margin-top: 8px; }

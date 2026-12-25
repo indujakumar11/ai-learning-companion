@@ -3,4 +3,5 @@ dist/
 .env*
 *.pdf
 !public/files/acme-handbook.pdf
+!public/files/bluebird-price-list.pdf
 .DS_Store

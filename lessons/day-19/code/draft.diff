@@ -1,0 +1,44 @@
+diff --git a/package.json b/package.json
+index 68d98aa..d17c3a2 100644
+--- a/package.json
++++ b/package.json
+@@ -16,2 +16,3 @@
+     "@electric-sql/pglite-pgvector": "^0.2.0",
++    "lodash": "^4.17.21",
+     "next": "16.5.3",
+diff --git a/src/lib/citations.ts b/src/lib/citations.ts
+index 3f54b12..e865bad 100644
+--- a/src/lib/citations.ts
++++ b/src/lib/citations.ts
+@@ -5,3 +5,3 @@ export function checkCitations(answer: string, sourceCount: number) {
+   const numbers = [...new Set([...answer.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1])))];
+-  const exists = (n: number) => n >= 1 && n <= sourceCount;
++  const exists = (n: number) => n <= sourceCount;
+ 
+diff --git a/src/lib/copy-answer.ts b/src/lib/copy-answer.ts
+new file mode 100644
+index 0000000..3a169be
+--- /dev/null
++++ b/src/lib/copy-answer.ts
+@@ -0,0 +1,12 @@
++export function answerAsText(text: string, sources: any[]) {
++  console.log("copying answer:", text);
++  // Only keep the sources that are used in the text
++  const used = sources.filter((s) => text.includes(`[${s.number}]`));
++  if (used.length === 0) return text;
++
++  let result = text;
++  used.forEach((s, i) => {
++    result = result.replaceAll(`[${s.number}]`, `[${i + 1}]`);
++  });
++  return `${result}\n\nSources:\n${used.map((s, i) => `[${i + 1}] ${s.where}`).join("\n")}`;
++}
+diff --git a/tests/answer.test.ts b/tests/answer.test.ts
+index d1d3217..05327e6 100644
+--- a/tests/answer.test.ts
++++ b/tests/answer.test.ts
+@@ -37,3 +37,3 @@ test("an invented source is removed and reported", async () => {
+   const { text, warnings } = await run("Refunds take 5 days [1][9].").answer;
+-  assert.equal(text, "Refunds take 5 days [1].");
++  assert.ok(text.includes("Refunds"));
+   assert.deepEqual(warnings, ["invented sources: 9"]);

@@ -66,6 +66,10 @@ export function validateAll(root = '.') {
         if (steps.length < 2 || new Set(steps).size !== steps.length) fail('the build needs at least 2 steps with different names')
         if (build.sections.some((s) => !s.blocks.length)) fail('empty build step')
         if (!(build.meta.minutes > 0) || !build.meta.goal) fail('the build needs minutes and a goal')
+        const tracks = build.meta.tracks ?? []
+        if (tracks.some((t) => !t.name || !t.text)) fail('each project choice needs a name and a text')
+        if (tracks.length && build.sections.some((s) => !tracks.some((t) => s.title.startsWith(`${t.name}: `)))) fail('every step must start with the name of a project choice')
+        if (tracks.some((t) => !build.sections.some((s) => s.title.startsWith(`${t.name}: `)))) fail('a project choice has no steps')
         if (build.meta.concepts.length) fail('put key ideas in the lesson, not in the build')
       }
       for (const name of ['lesson.md', 'build.md'].filter((n) => existsSync(join(base, n))))

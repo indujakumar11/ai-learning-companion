@@ -70,3 +70,6 @@ main:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .side, .bar, .toc { display: none !important; } }
+
+/* Show >= and => as typed, not joined into one sign. */
+pre, code { font-variant-ligatures: none; }

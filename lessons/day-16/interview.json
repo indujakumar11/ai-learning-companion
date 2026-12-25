@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What is the difference between a workflow and an agent?",
+    "answer": "In a **workflow**, code decides the steps, and the model does the work inside each one. In an **agent**, the model decides which step or tool comes next, and when it's done.\n\nWorkflows are cheaper and easier to test. Agents suit tasks whose steps can't be known in advance." },
+  { "level": "intermediate", "question": "Which limits would you put on an agent?",
+    "answer": "A maximum of **model calls, tokens and time** for each run, shared by all its steps. Also a limit on the size of tool results, and only the tools that this task needs.\n\nThe limits are in code, not in the prompt. When one is reached, the run ends politely, for example by handing over to a person, and the reason is logged." },
+  { "level": "scenario", "question": "An agent sent the same email to a customer three times. How do you find out why, and how do you prevent it?",
+    "answer": "I read the recorded **steps**. Perhaps the tool failed after sending, so the model tried again. Perhaps the result didn't say clearly that it had worked, or a retry happened in another layer.\n\nTo prevent it, the action must be **idempotent**: one key for each email, and a second request with the same key does nothing. The result should say \"sent, don't send again\". For important emails, a person approves first." },
+  { "level": "engineering", "question": "Design a refund feature for a support assistant.",
+    "answer": "The model gets two tools: one **checks** whether a refund is allowed, with rules in normal code, and one **proposes** it. The proposal is stored with the customer from the session. Staff see a list on a page that the model can't reach.\n\nOn approval, the server claims the proposal with one conditional update, checks the rules again, and calls the payment service with an idempotency key. If the result is unclear, it isn't retried automatically. Everything is logged with a name and a time.\n\nTests: two approvals at once, a changed order, another customer's order, and a failing payment service." }
+]
