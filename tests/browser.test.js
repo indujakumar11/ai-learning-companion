@@ -52,9 +52,11 @@ async function start(page, name = 'Learner 1') {
 const shot = (page, name, fullPage = false) => process.env.SHOTS && page.screenshot({ path: join(process.env.SHOTS, `${name}.png`), fullPage })
 
 describe.concurrent('layout', () => {
-  test.each(WIDTHS)('no sideways scrolling and big enough touch targets at %i px', async (width) => {
+  // Linux and Android have wider letters than Windows, so 360 px is also tested with wide fonts.
+  test.each([...WIDTHS.map((w) => [w, 'normal']), [360, 'wide']])('no sideways scrolling and big enough touch targets at %i px with %s fonts', async (width, fonts) => {
     const { context, page, errors } = await open({ viewport: { width, height: 844 }, hasTouch: width < 1024, isMobile: width < 1024 })
     await start(page)
+    if (fonts === 'wide') await page.addStyleTag({ content: ':root { --mono: "Courier New", monospace !important } body, button, input { font-family: Verdana, "DejaVu Sans", sans-serif !important } code, pre { letter-spacing: .02em }' })
     for (const p of PAGES) {
       await page.goto(`${url}#/${p}`)
       await page.locator('h1').first().waitFor()

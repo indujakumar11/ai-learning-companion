@@ -123,3 +123,6 @@ textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--edge); borde
 .step-toggle:hover { color: var(--accent); }
 .step-body { padding: 4px 0 24px; }
 .step-body > .btn { margin-top: 20px; }
+
+/* Long addresses and names in answers must be able to break. */
+.question { overflow-wrap: anywhere; }
