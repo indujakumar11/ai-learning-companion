@@ -12,6 +12,19 @@ const WIDTHS = [360, 390, 430, 768, 1024, 1440]
 const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/30', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
 let server, browser, url
 
+// A browser sometimes hangs while it starts, above all on a busy build machine. Then try the next one.
+async function startBrowser(channels = ['msedge', 'chrome', 'msedge', 'chrome']) {
+  const problems = []
+  for (const channel of channels) {
+    try {
+      return await chromium.launch({ channel, timeout: 20000 })
+    } catch (error) {
+      problems.push(`${channel}: ${error.message.split('\n')[0]}`)
+    }
+  }
+  throw new Error(`No browser started. ${problems.join(' | ')}`)
+}
+
 beforeAll(async () => {
   server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://x').pathname
@@ -26,9 +39,9 @@ beforeAll(async () => {
   })
   await new Promise((r) => server.listen(0, '127.0.0.1', r))
   url = `http://127.0.0.1:${server.address().port}${BASE}`
-  browser = await chromium.launch({ channel: 'msedge' }).catch(() => chromium.launch({ channel: 'chrome' }))
+  browser = await startBrowser()
   if (process.env.SHOTS) await mkdir(process.env.SHOTS, { recursive: true })
-}, 30000)
+}, 100000)
 afterAll(async () => {
   await browser?.close()
   server?.close()
