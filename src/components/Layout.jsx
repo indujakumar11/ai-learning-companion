@@ -1,4 +1,6 @@
+import { useApp } from '../hooks/useApp.js'
 import { useProgress } from '../hooks/useProgress.jsx'
+import { applyUpdate } from '../services/app/install.js'
 
 const MAIN = [
   ['dashboard', 'Dashboard'], ['today', "Today's lesson"], ['roadmap', 'Roadmap'], ['lessons', 'All lessons'], ['search', 'Search'],
@@ -17,6 +19,7 @@ const links = (items, current) =>
 
 export default function Layout({ current, children }) {
   const { profiles, activeId, warning, store } = useProgress()
+  const { update } = useApp()
   const phoneCurrent = PHONE.some(([id]) => id === current) ? current : 'more'
   return (
     <div className="shell">
@@ -32,6 +35,7 @@ export default function Layout({ current, children }) {
       </nav>
       <main id="main" tabIndex={-1}>
         {warning && <p className="warning" role="alert">{WARNINGS[warning]}</p>}
+        {update && <div className="update" role="status"><span>A new version is ready. Your progress stays.</span><button className="btn quiet" onClick={applyUpdate}>Update</button></div>}
         {children}
       </main>
       <nav className="bar" aria-label="Main">{links(PHONE, phoneCurrent)}</nav>

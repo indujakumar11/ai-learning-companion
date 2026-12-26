@@ -35,6 +35,10 @@ Keep a concept's `id` and a question's `id` the same when you edit them, because
 
 Progress is stored in the browser with `localStorage`, separately for each learner. It does not move between devices by itself: a learner can save it as a file and load it elsewhere (`src/services/progress/transfer.js`).
 
+## Offline and installing
+
+The build writes `dist/sw.js` (from `scripts/service-worker.js`), which saves the whole site on the device. After a new version is published, open pages show an **Update** button. `npm run dev` does not use it. The icons come from `public/icons/icon.svg` (`node scripts/make-icons.js`).
+
 ## Search
 
 The search index is built from the lessons with the site (`scripts/search-index.js`) and searched on the device. Hints, solutions, quizzes and interview answers are left out.

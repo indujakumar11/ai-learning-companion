@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
+import { isApple } from '../services/app/install.js'
 import { doneCount } from '../services/progress/model.js'
 import { MAX_SIZE, fileName, makeFile, merge, readFile } from '../services/progress/transfer.js'
 import { formatDate, plural } from '../utils/format.js'
@@ -12,9 +13,21 @@ export default function Transfer() {
   const [message, setMessage] = useState('')
   const [before, setBefore] = useState(null)
 
-  const save = () => {
-    const url = URL.createObjectURL(new Blob([makeFile(name, progress)], { type: 'application/json' }))
-    const a = Object.assign(document.createElement('a'), { href: url, download: fileName(name) })
+  const save = async () => {
+    const file = new File([makeFile(name, progress)], fileName(name), { type: 'application/json' })
+    // An app on the Home Screen of an iPhone has no downloads list, so use the Share menu there.
+    if (isApple() && navigator.standalone && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] })
+        setBefore(null)
+        setMessage('')
+        return
+      } catch (e) {
+        if (e.name === 'AbortError') return
+      }
+    }
+    const url = URL.createObjectURL(file)
+    const a = Object.assign(document.createElement('a'), { href: url, download: file.name })
     document.body.append(a)
     a.click()
     a.remove()

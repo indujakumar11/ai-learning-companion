@@ -83,3 +83,6 @@ mark { padding: 0 1px; border-radius: 3px; background: var(--amber-soft); color:
 .note .row-btns, .note .warning { margin-top: 12px; }
 .warning + p, .note + p, section > .btn + .muted { margin-top: 10px; }
 section > p + .btn { margin-top: 10px; }
+.how { display: grid; gap: 6px; margin-top: 8px; padding-left: 22px; }
+.update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; background: var(--soft); }
+.update .btn { min-height: 44px; }

@@ -7,10 +7,11 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { chromium } from 'playwright-core'
 
 const BASE = '/ai-learning-companion/'
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' }
 const WIDTHS = [360, 390, 430, 768, 1024, 1440]
 const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/22', 'day/23', 'day/24', 'day/25', 'day/26', 'day/27', 'day/27/project', 'day/28', 'day/28/project', 'day/29', 'day/30', 'day/31', 'practice', 'bookmarks', 'revision', 'progress', 'search', 'more', 'nowhere']
 let server, browser, url
+let newVersion = false // Pretends that a new version was published.
 
 // A browser sometimes hangs while it starts, above all on a busy build machine. Then try the next one.
 async function startBrowser(channels = ['msedge', 'chrome', 'msedge', 'chrome']) {
@@ -31,7 +32,8 @@ beforeAll(async () => {
     try {
       if (!path.startsWith(BASE)) throw new Error('outside the subpath')
       const file = join('dist', normalize(path.slice(BASE.length) || 'index.html'))
-      const body = await readFile(file)
+      let body = await readFile(file)
+      if (newVersion && file.endsWith('sw.js')) body = body.toString().replace(/VERSION = "\w+"/, 'VERSION = "next"')
       res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
     } catch {
       res.writeHead(404).end()
@@ -48,7 +50,7 @@ afterAll(async () => {
 }, 30000)
 
 async function open(options = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...options })
   const page = await context.newPage()
   page.setDefaultTimeout(5000)
   const errors = []
@@ -306,6 +308,88 @@ describe.concurrent('learning', () => {
     await context.setOffline(false)
     await page.getByRole('button', { name: 'Try again' }).click()
     await page.getByRole('heading', { name: 'Set up and first call' }).waitFor()
+    await context.close()
+  }, 30000)
+})
+
+describe('as an app', () => {
+  const cacheNames = (page) => page.evaluate(() => caches.keys())
+
+  test('every lesson and the search open without internet', async () => {
+    const { context, page, errors } = await open({ serviceWorkers: 'allow' })
+    await start(page)
+    await page.goto(`${url}#/more`)
+    await page.getByText('All lessons are saved on this device.', { exact: false }).waitFor({ timeout: 20000 })
+    await shot(page, 'app', true)
+    await context.setOffline(true)
+    await page.reload()
+    for (let day = 1; day <= 30; day++) {
+      await page.goto(`${url}#/day/${day}`)
+      await page.getByText(`Day ${day} of 30`, { exact: false }).waitFor()
+      await page.getByRole('button', { name: 'Expand all sections' }).waitFor()
+    }
+    await page.goto(`${url}#/search`)
+    await page.getByRole('searchbox').fill('embedding')
+    await page.locator('.result-row').first().waitFor()
+    expect(await page.evaluate(async () => (await fetch('files/acme-handbook.pdf')).ok)).toBe(true)
+    expect(errors).toEqual([])
+    await context.close()
+  }, 60000)
+
+  test('a new version waits for the button, and progress stays', async () => {
+    const { context, page } = await open({ serviceWorkers: 'allow' })
+    await start(page)
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.goto(`${url}#/day/1`)
+    await page.getByRole('button', { name: 'Mark as complete' }).click()
+    await page.getByRole('button', { name: 'Mark as not complete' }).waitFor()
+    await page.evaluate(() => caches.open('another-site'))
+    const [old] = await cacheNames(page)
+    try {
+      newVersion = true
+      await page.reload()
+      const button = page.getByRole('button', { name: 'Update' })
+      await button.waitFor({ timeout: 20000 })
+      expect(await cacheNames(page)).toContain(old)
+      await Promise.all([page.waitForEvent('load'), button.click()])
+      await page.getByRole('button', { name: 'Mark as not complete' }).waitFor()
+      await expect.poll(() => cacheNames(page)).toEqual(expect.arrayContaining(['another-site', 'ai-learning-companion-next']))
+      await expect.poll(async () => (await cacheNames(page)).length).toBe(2)
+      expect(await button.count()).toBe(0)
+    } finally {
+      newVersion = false
+    }
+    await context.close()
+  }, 60000)
+
+  test('the browser accepts it as an app, and the install button works once', async () => {
+    const { context, page } = await open({ serviceWorkers: 'allow' })
+    await start(page)
+    const cdp = await context.newCDPSession(page)
+    const manifest = await cdp.send('Page.getAppManifest')
+    expect(manifest.errors).toEqual([])
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
+    expect(installabilityErrors.map((e) => e.errorId).filter((id) => id !== 'in-incognito')).toEqual([])
+    for (const { src } of JSON.parse(manifest.data).icons) expect(await page.evaluate(async (s) => (await fetch(s)).ok, src)).toBe(true)
+
+    await page.goto(`${url}#/more`)
+    await page.evaluate(() => {
+      const e = new Event('beforeinstallprompt', { cancelable: true })
+      e.prompt = async () => { window.asked = (window.asked ?? 0) + 1 }
+      window.dispatchEvent(e)
+    })
+    await page.getByRole('button', { name: 'Install the app' }).click()
+    await page.getByText('open your browser’s menu', { exact: false }).waitFor()
+    expect(await page.evaluate(() => window.asked)).toBe(1)
+    await context.close()
+  }, 40000)
+
+  test('an iPhone gets the Home Screen steps', async () => {
+    const { context, page } = await open({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1' })
+    await start(page)
+    await page.goto(`${url}#/more`)
+    await page.getByText('choose Add to Home Screen', { exact: false }).waitFor()
+    await shot(page, 'app-iphone', true)
     await context.close()
   }, 30000)
 })
