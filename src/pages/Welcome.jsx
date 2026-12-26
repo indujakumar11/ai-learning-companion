@@ -26,7 +26,7 @@ export default function Welcome() {
           <button className="btn" disabled={!name.trim()}>{profiles.length ? 'Add' : 'Start'}</button>
         </div>
       </form>
-      <p className="muted small">Each learner has separate progress. It is saved in this browser only, so your phone and laptop will not match. There is no password, and anyone using this browser can open any learner.</p>
+      <p className="muted small">Each learner has separate progress. It is saved in this browser only, so your phone and laptop will not match. If you have a progress file from another device, enter your name first, then load the file under Settings or More. There is no password, and anyone using this browser can open any learner.</p>
     </main>
   )
 }

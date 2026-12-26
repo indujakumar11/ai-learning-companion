@@ -26,6 +26,8 @@ export default function Dashboard() {
         <button className="btn quiet" onClick={store.closeProfile}>Switch</button>
       </header>
 
+      <a className="btn quiet phone-only" href="#/search">Search the lessons</a>
+
       <section className="today" aria-labelledby="today-title">
         <div>
           <p className="muted">Day {today} of 30{lesson ? `, about ${lesson.minutes} minutes` : ''}{isDone(progress, today) ? ', complete' : ''}</p>

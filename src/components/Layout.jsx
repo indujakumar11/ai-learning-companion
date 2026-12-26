@@ -1,7 +1,7 @@
 import { useProgress } from '../hooks/useProgress.jsx'
 
 const MAIN = [
-  ['dashboard', 'Dashboard'], ['today', "Today's lesson"], ['roadmap', 'Roadmap'], ['lessons', 'All lessons'],
+  ['dashboard', 'Dashboard'], ['today', "Today's lesson"], ['roadmap', 'Roadmap'], ['lessons', 'All lessons'], ['search', 'Search'],
   ['practice', 'Practice and quizzes'], ['bookmarks', 'Bookmarks'], ['revision', 'Revision'], ['progress', 'Progress'],
 ]
 const PHONE = [['dashboard', 'Home'], ['today', 'Today'], ['roadmap', 'Roadmap'], ['practice', 'Practice'], ['more', 'More']]

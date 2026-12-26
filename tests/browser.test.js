@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core'
 const BASE = '/ai-learning-companion/'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
 const WIDTHS = [360, 390, 430, 768, 1024, 1440]
-const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/22', 'day/23', 'day/24', 'day/25', 'day/26', 'day/27', 'day/27/project', 'day/28', 'day/28/project', 'day/29', 'day/30', 'day/31', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
+const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/22', 'day/23', 'day/24', 'day/25', 'day/26', 'day/27', 'day/27/project', 'day/28', 'day/28/project', 'day/29', 'day/30', 'day/31', 'practice', 'bookmarks', 'revision', 'progress', 'search', 'more', 'nowhere']
 let server, browser, url
 
 // A browser sometimes hangs while it starts, above all on a busy build machine. Then try the next one.
@@ -87,6 +87,10 @@ describe.concurrent('layout', () => {
             expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
           }
         }
+      }
+      if (p === 'search') {
+        await page.getByRole('searchbox').fill('model')
+        await page.getByText(/The best 30 of/).waitFor()
       }
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       expect(wide, `${p} at ${width}`).toBeLessThanOrEqual(0)
@@ -194,6 +198,84 @@ describe.concurrent('learning', () => {
     expect(errors).toEqual([])
     await context.close()
   }, 30000)
+
+  test('search opens the exact place, and Back returns to the results', async () => {
+    const { context, page, errors } = await open()
+    await start(page)
+    await page.goto(`${url}#/day/1/how-it-works`)
+    await page.getByText('Why it makes things up').waitFor()
+    await page.goto(`${url}#/search`)
+    const box = page.getByRole('searchbox')
+    await box.fill('zzzz')
+    await page.getByText('Nothing found.', { exact: false }).waitFor()
+    await box.fill('why it makes things up')
+    await page.locator('.result-row').first().waitFor()
+    await shot(page, 'search')
+    await page.locator('.result-row').first().click()
+    const heading = page.getByRole('heading', { name: 'Why it makes things up' })
+    await heading.waitFor()
+    await page.waitForTimeout(300)
+    expect(Math.abs(await heading.evaluate((el) => el.getBoundingClientRect().top))).toBeLessThan(200)
+    await page.goBack()
+    await page.locator('.result-row').first().waitFor()
+    expect(await box.inputValue()).toBe('why it makes things up')
+
+    // A project step opens even when it is not the next unfinished one.
+    await box.fill('stream from the model')
+    await page.locator('.result-row[href*="/day/6/project/"]').first().click()
+    await page.locator('.step-toggle[aria-expanded="true"]', { hasText: 'Stream from the model' }).waitFor()
+    // So does a step of one project choice.
+    await page.goto(`${url}#/search`)
+    await box.fill('invoice reader')
+    const step = page.locator('.result-row[href*="/day/21/project/"]').first()
+    const id = (await step.getAttribute('href')).split('/').at(-1)
+    await step.click()
+    await page.locator(`#step-${id}[aria-expanded="true"]`).waitFor()
+    expect(errors).toEqual([])
+    await context.close()
+  }, 40000)
+
+  test('progress moves to another device with a file, and can be undone', async () => {
+    const phone = await open()
+    await start(phone.page, 'Anna')
+    await phone.page.goto(`${url}#/day/3`)
+    await phone.page.getByRole('button', { name: 'Mark as complete' }).click()
+    await phone.page.getByRole('button', { name: 'Mark as not complete' }).waitFor()
+    await phone.page.goto(`${url}#/more`)
+    const [download] = await Promise.all([phone.page.waitForEvent('download'), phone.page.getByRole('button', { name: 'Save progress file' }).click()])
+    expect(download.suggestedFilename()).toMatch(/^progress-anna-\d{4}-\d\d-\d\d\.json$/)
+    const buffer = await readFile(await download.path())
+
+    const laptop = await open()
+    const { page } = laptop
+    await start(page, 'Ben')
+    await page.goto(`${url}#/day/1`)
+    await page.getByRole('button', { name: 'Mark as complete' }).click()
+    await page.getByRole('button', { name: 'Mark as not complete' }).waitFor()
+    await page.goto(`${url}#/more`)
+    const input = page.locator('input[type="file"]')
+    await input.setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') })
+    await page.getByText('Nothing was changed.', { exact: false }).waitFor()
+    await input.setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer })
+    await page.getByText('This file belongs to Anna', { exact: false }).waitFor()
+    await shot(page, 'transfer', true)
+    await page.getByRole('button', { name: 'Add to my progress' }).click()
+    await page.getByText('You now have 2 days complete.', { exact: false }).waitFor()
+    await page.getByRole('button', { name: 'Undo' }).click()
+    await page.getByText('Undone.', { exact: false }).waitFor()
+    await page.goto(`${url}#/dashboard`)
+    await page.getByText('1 of 30 days complete').waitFor()
+    await page.goto(`${url}#/more`)
+    await input.setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer })
+    await page.getByRole('button', { name: 'Add to my progress' }).click()
+    await page.getByText('You now have 2 days complete.', { exact: false }).waitFor()
+    await page.reload()
+    await page.goto(`${url}#/dashboard`)
+    await page.getByText('2 of 30 days complete').waitFor()
+    expect([...phone.errors, ...laptop.errors]).toEqual([])
+    await phone.context.close()
+    await laptop.context.close()
+  }, 40000)
 
   test('works by keyboard, and the next button opens the next section', async () => {
     const { context, page } = await open({ viewport: { width: 1280, height: 800 } })

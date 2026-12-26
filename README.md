@@ -33,6 +33,10 @@ Keep a concept's `id` and a question's `id` the same when you edit them, because
 
 ## Progress
 
-Progress is stored in the browser with `localStorage`, separately for each learner. It does not move between devices.
+Progress is stored in the browser with `localStorage`, separately for each learner. It does not move between devices by itself: a learner can save it as a file and load it elsewhere (`src/services/progress/transfer.js`).
+
+## Search
+
+The search index is built from the lessons with the site (`scripts/search-index.js`) and searched on the device. Hints, solutions, quizzes and interview answers are left out.
 
 Never put API keys, personal details or the source PDF in this project. Everything published is public.

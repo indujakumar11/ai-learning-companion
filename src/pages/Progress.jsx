@@ -30,7 +30,7 @@ export default function Progress() {
           )
         })}
       </section>
-      <p className="muted small">Progress is saved in this browser only. It does not move to your other devices.</p>
+      <p className="muted small">Progress is saved in this browser only. It does not move to your other devices by itself. <a href="#/more">Move or back up your progress</a></p>
     </>
   )
 }

@@ -13,10 +13,11 @@ import Practice from './pages/Practice.jsx'
 import Bookmarks from './pages/Bookmarks.jsx'
 import Revision from './pages/Revision.jsx'
 import Progress from './pages/Progress.jsx'
+import Search from './pages/Search.jsx'
 import More from './pages/More.jsx'
 import NotFound from './pages/NotFound.jsx'
 
-const PAGES = { dashboard: Dashboard, roadmap: Roadmap, lessons: AllLessons, practice: Practice, bookmarks: Bookmarks, revision: Revision, progress: Progress, more: More }
+const PAGES = { dashboard: Dashboard, roadmap: Roadmap, lessons: AllLessons, practice: Practice, bookmarks: Bookmarks, revision: Revision, progress: Progress, search: Search, more: More }
 
 export default function App() {
   const { ready, activeId, progress } = useProgress()
@@ -37,7 +38,7 @@ export default function App() {
   if (!activeId) return <Welcome />
 
   let view
-  if (day !== null) view = Number.isInteger(day) && day >= 1 && day <= 30 ? <Lesson key={`${activeId}-${day}`} day={day} section={args[1]} /> : <NotFound />
+  if (day !== null) view = Number.isInteger(day) && day >= 1 && day <= 30 ? <Lesson key={`${activeId}-${day}`} day={day} section={args[1]} place={args[2]} /> : <NotFound />
   else {
     const Page = Object.hasOwn(PAGES, page) ? PAGES[page] : NotFound
     view = <Page />

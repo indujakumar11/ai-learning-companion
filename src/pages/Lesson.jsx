@@ -31,7 +31,7 @@ function Planned({ day }) {
   )
 }
 
-function Written({ day, lesson, target }) {
+function Written({ day, lesson, target, place: wantedPlace }) {
   const { progress, store } = useProgress()
   const { meta, sections, quiz } = lesson
   const saved = progress.last?.day === day ? progress.last : null
@@ -43,7 +43,7 @@ function Written({ day, lesson, target }) {
   const [open, setOpen] = useState(() => new Set([start]))
   const [active, setActive] = useState(start)
   const root = useRef(null)
-  const firstPlace = useRef(saved?.section === start && !concept ? saved.block ?? 0 : 0)
+  const firstPlace = useRef(/^\d+$/.test(wantedPlace ?? '') ? Number(wantedPlace) : saved?.section === start && !concept && !wantedPlace ? saved.block ?? 0 : 0)
   const place = useRef({ section: start, block: firstPlace.current })
   const visited = useRef(false)
   const done = isDone(progress, day)
@@ -72,13 +72,14 @@ function Written({ day, lesson, target }) {
     setActive(start)
     requestAnimationFrame(() => {
       const section = document.getElementById(`section-${start}`)
-      const el = concept ? document.getElementById(`concept-${concept}`) : !again && firstPlace.current > 0 ? section?.querySelector(`[data-block="${firstPlace.current}"]`) : target ? section : null
+      const step = wantedPlace && document.getElementById(`step-${wantedPlace}`)
+      const el = step ? step : concept ? document.getElementById(`concept-${concept}`) : !again && firstPlace.current > 0 ? section?.querySelector(`[data-block="${firstPlace.current}"]`) : target ? section : null
       if (el) el.scrollIntoView({ block: 'start' })
       else window.scrollTo(0, 0)
     })
     // Runs only when the address changes, not on every saved change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, target])
+  }, [day, target, wantedPlace])
 
   // Remember the paragraph at the top of the screen.
   useEffect(() => {
@@ -147,7 +148,7 @@ function Written({ day, lesson, target }) {
               <section key={s.id} id={`section-${s.id}`} data-id={s.id} className={`section ${isOpen ? 'open' : ''}`}>
                 <h2><button className="section-toggle" aria-expanded={isOpen} aria-controls={`body-${s.id}`} onClick={() => toggle(s.id)}><span className="n">{i + 1}</span><span>{s.title}</span><span className="chev" aria-hidden="true" /></button></h2>
                 <div id={`body-${s.id}`} hidden={!isOpen} className="section-body">
-                  {isOpen && (s.quiz ? <Quiz day={day} questions={quiz} /> : s.interview ? <Interview questions={s.interview} /> : s.build ? <Build day={day} build={s.build} /> : <Blocks blocks={s.blocks} day={day} track />)}
+                  {isOpen && (s.quiz ? <Quiz day={day} questions={quiz} /> : s.interview ? <Interview questions={s.interview} /> : s.build ? <Build day={day} build={s.build} wanted={wantedPlace} /> : <Blocks blocks={s.blocks} day={day} track />)}
                   {isOpen && sections[i + 1] && <button className="btn next" onClick={() => goTo(sections[i + 1].id)}>Next: {sections[i + 1].title}</button>}
                 </div>
               </section>
@@ -168,7 +169,7 @@ function Written({ day, lesson, target }) {
   )
 }
 
-export default function Lesson({ day, section }) {
+export default function Lesson({ day, section, place }) {
   const [state, setState] = useState({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
@@ -196,5 +197,5 @@ export default function Lesson({ day, section }) {
     )
   }
   if (state.status === 'planned') return <Planned day={day} />
-  return <Written day={day} lesson={state.lesson} target={section} />
+  return <Written day={day} lesson={state.lesson} target={section} place={place} />
 }

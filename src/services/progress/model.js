@@ -1,7 +1,7 @@
 // Pure functions for one learner's data. No React and no storage here.
 export const emptyProgress = () => ({
   completed: {}, // day -> time finished
-  last: null, // { day, section, block }
+  last: null, // { day, section, block, at }
   bookmarks: [], // { key, day, id, title }
   quizzes: {}, // day -> { answers, attempts, wrong }
   builds: {}, // day -> { step: time finished }
@@ -47,7 +47,7 @@ export function setStep(p, day, step, done, now = Date.now()) {
   return { ...p, builds: { ...p.builds, [day]: steps } }
 }
 
-export const setLast = (p, last) => ({ ...p, last })
+export const setLast = (p, last, now = Date.now()) => ({ ...p, last: { ...last, at: now } })
 
 // The day to show first: the lesson in progress, otherwise the next unfinished one.
 export function currentDay(p, total = 30) {

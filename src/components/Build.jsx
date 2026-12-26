@@ -4,16 +4,16 @@ import { setStep } from '../services/progress/model.js'
 import Blocks from './Blocks.jsx'
 
 // A longer project, split into steps that are saved one by one.
-export default function Build({ day, build }) {
+export default function Build({ day, build, wanted }) {
   const { progress, store } = useProgress()
   const { meta, sections } = build
   const done = progress.builds[day] ?? {}
   // Some projects offer a choice. A step called "Invoice reader: Read amounts" belongs to that choice.
   const tracks = meta.tracks ?? []
   const inTrack = (s, name) => s.title.startsWith(`${name}: `)
-  const [track, setTrack] = useState(() => tracks.find((t) => sections.some((s) => inTrack(s, t.name) && done[s.id]))?.name)
+  const [track, setTrack] = useState(() => tracks.find((t) => sections.some((s) => s.id === wanted && inTrack(s, t.name)))?.name ?? tracks.find((t) => sections.some((s) => inTrack(s, t.name) && done[s.id]))?.name)
   const steps = tracks.length ? sections.filter((s) => track && inTrack(s, track)) : sections
-  const [open, setOpen] = useState(() => steps.find((s) => !done[s.id])?.id)
+  const [open, setOpen] = useState(() => (steps.find((s) => s.id === wanted) ?? steps.find((s) => !done[s.id]))?.id)
   const count = steps.filter((s) => done[s.id]).length
 
   const choose = (name) => {
