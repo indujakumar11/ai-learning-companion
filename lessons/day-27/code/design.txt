@@ -1,0 +1,10 @@
+27 | Design an assistant that answers customers of an online shop. | What if the answer is wrong?
+27 | Design a product where each customer uploads PDFs and chats with them. | How do you prove that customers can't see each other's files?
+27 | Design an assistant for employees' questions about company documents. | Somebody changes teams. When do their rights change?
+27 | Design an assistant that answers questions about our code and suggests changes. | May it push to the main branch?
+27 | Design a system that reads 100,000 invoices a day. | How do you find the mistakes nobody noticed?
+27 | Design an assistant that helps salespeople write emails. | Who presses Send?
+27 | Design a tool that turns meeting recordings into summaries and tasks. | It names the wrong person. What happens?
+27 | Design an "improve my writing" button for our web app. | The provider is down. What does the user see?
+27 | Design a system that checks a million comments a day for abuse. | How do you treat somebody who was blocked by mistake?
+27 | Design an agent that researches a question on the web and writes a report. | A web page tells it to send your data somewhere. What happens?

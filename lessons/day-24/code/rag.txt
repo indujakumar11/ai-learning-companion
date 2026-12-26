@@ -1,0 +1,30 @@
+11 | What is RAG, and why use it? | Does it stop made-up answers?
+13 | RAG, fine-tuning or a long context: how do you choose? | Why not put every document into the prompt?
+11 | Walk me through a RAG pipeline. | Which stage matters most?
+11 | What are citations for? | Does a citation prove that the answer is right?
+11 | When would you not use RAG? | Give me an example.
+12 | Who may see what? How do permissions work in RAG? | What goes wrong if you filter after the search?
+9 | How do you choose the chunk size? | How do you test it?
+9 | Why do chunks overlap? | How much overlap?
+9 | How do you chunk tables, code and PDFs? | How do you check the result?
+12 | Why store metadata with each chunk? | Give me an example of a filter.
+8 | How do you choose an embedding model? | What about documents in Hindi or Tamil?
+8 | Can documents and questions use different embedding models? | How do you move to a new one?
+10 | How do you keep the index up to date? | What if embedding is slow?
+10 | What is an approximate nearest-neighbour index? | How do you know whether it hurts quality?
+11 | How do you choose k, the number of chunks? | Is more always safer?
+11 | How does the system know that it should not answer? | How do you find the right threshold?
+12 | What is hybrid search, and why use it? | When does keyword search win?
+12 | How do you merge the results of two searches? | Why not add the scores?
+12 | What is reranking? | Why not rerank everything?
+12 | What is query rewriting? | What can go wrong?
+12 | How do metadata filters help a search? | Where does the filter value come from?
+10 | How do you choose a vector database? | When is Postgres enough?
+11 | How do you order the chunks in the prompt? | What if the answer needs several chunks?
+14 | How do you evaluate the search? | Where do the test questions come from?
+14 | How do you evaluate the answers? | Why not only use a model as the judge?
+14 | The bot gave a wrong answer. How do you find the cause? | What do you look at first?
+14 | The right chunk was found, but the answer is still wrong. Why? | How do you check that the chunk was used?
+11 | The answer cites a source that does not say that. What now? | Can your check catch everything?
+10 | Your documents disagree, or are out of date. What do you do? | Who repairs the documents?
+14 | How do you run RAG in production? | What would you build first?

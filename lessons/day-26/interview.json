@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "Do AI tools make you faster?",
+    "answer": "For drafts, tests and unfamiliar syntax, I feel that they do. I haven't measured it, so I don't give a number.\n\nIf I wanted to know, I'd measure the time until a change is **reviewed and merged**, and the mistakes found later. Lines of code say nothing. A large wrong draft can even cost time." },
+  { "level": "intermediate", "question": "The same tool wrote the code and its tests. What do you do?",
+    "answer": "I treat the green result as **no proof yet**. Both can contain the same misunderstanding.\n\nI work out a few expected values from the requirements by hand. Then I break the code on purpose and look whether a test turns red. And I check whether an old test was removed or weakened." },
+  { "level": "scenario", "question": "Tell me about a time when an AI tool was wrong. How did you notice?",
+    "answer": "Here you need **your own** story. The form: what you were building, what the tool suggested, how you noticed it, what you did, and which habit you've kept.\n\nThe important part is noticing: a red test, the type check, the official documentation or a strange line in the change. \"I had a feeling\" is weaker than \"I calculated one case by hand\"." },
+  { "level": "engineering", "question": "Why should we hire a junior developer who works with AI tools?",
+    "answer": "Because I don't only use them, I **check** them. I can show you projects with tests, a list of what isn't tested, and a real case where the tool was wrong and I found it.\n\nI know the limits: no secrets and no customer data in tools that weren't approved, small changes, and nothing merged that I can't explain. And I say so when I don't know something." }
+]

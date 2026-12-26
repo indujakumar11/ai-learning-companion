@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "How do you deal with a gap in your knowledge?",
+    "answer": "I name it, and I find out whether it matters for the task. If it does, I look into the official documentation, build something **small** with it, and explain it to somebody.\n\nThen I add my own example, such as a topic from my last practice interview that I had to look at again." },
+  { "level": "intermediate", "question": "What feedback have you received lately, and what did you change?",
+    "answer": "Here you need something true, for example from yesterday's feedback. The form: what the person said, how you **checked** it, and what you do differently now.\n\n\"I start with details, and people lose the thread. I heard it myself in the recording. Now I say the result first.\"" },
+  { "level": "scenario", "question": "You have ten open problems and time for three. How do you choose?",
+    "answer": "I group them first, because several often have the same **cause**. Then I ask two questions for each group: how much does it hurt, and how much work is it?\n\nI repair three, prove that they're repaired, and write down the rest with a date. I tell the others openly what I'm **not** doing now, so that they can disagree in time." },
+  { "level": "engineering", "question": "How would you find out what a RAG system should improve next?",
+    "answer": "The same way as with my own gaps. I collect real failures and sort them by **stage**: never in the index, not found, not used properly, or wrong in the document.\n\nThe largest group comes first. I repair one thing and run **all** test questions again, also those that worked before. Then I count the groups again. Without this list, a team works on the part that's most interesting and not on the one that's broken." }
+]

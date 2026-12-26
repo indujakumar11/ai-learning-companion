@@ -1,0 +1,30 @@
+1 | What is a large language model? | So how can it answer questions?
+1 | What is a token? | How do you know how many tokens you used?
+1 | What is a context window? | Why not put everything into it?
+1 | The model has no memory. What does that mean for a chat app? | Where do you store the history?
+1 | What does temperature do? | Does temperature 0 always give the same answer?
+1 | What is a hallucination, and why does it happen? | How do you reduce it?
+1 | Why does the same prompt sometimes get different answers? | How would you test that?
+1 | What can a language model not do well? | Give me an example from your work.
+2 | What is the difference between a system prompt and a user prompt? | What belongs in the system prompt?
+2 | What makes a prompt good? | How do you improve one?
+2 | What is few-shot prompting? | And zero-shot?
+2 | What is chain-of-thought, and do you still need it? | Do you show the reasoning to users?
+3 | How do you get reliable JSON from a model? | Can valid JSON still be wrong?
+2 | A prompt must include a user's document. How do you handle that? | Is that enough?
+2 | How do you version and test prompts? | What if you have no expected answers?
+14 | Your prompt works in tests but fails for real users. Why? | How do you collect those failures?
+4 | Where do you keep the API key? | And with Ollama, which has no key?
+6 | The API answers with 429 or 529. What do you do? | Why add randomness to the wait?
+4 | How do you stream a response, and why? | What can break?
+6 | How do you estimate and control cost? | Show me the arithmetic.
+6 | How do you make answers arrive faster? | What matters more, the first word or the last?
+7 | How do you choose a model? | What if the model is retired?
+3 | What is a stop reason, and why do you check it? | What do you do when the answer was cut off?
+5 | How do the APIs of different model providers differ? | Have you used more than one?
+8 | What is an embedding? | Do you compute them for every question?
+8 | How do you compare two embeddings? | What does a score of 0.82 tell you?
+11 | What is RAG, in one minute? | RAG or fine-tuning?
+18 | What is prompt injection? | Can you prevent it completely?
+17 | How do you protect user data when you use a model API? | Is that enough for a bank?
+7 | You have a week to add an AI feature to our product. What do you do? | What would you cut if time ran out?

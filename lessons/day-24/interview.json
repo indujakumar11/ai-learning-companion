@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "Walk me through a RAG pipeline.",
+    "answer": "**Before the question:** collect and clean documents, cut them into chunks, create an embedding for each, and store it with text, page, date and rights.\n\n**For each question:** rewrite it if needed, filter by rights, search by meaning and by words, keep the best few above a limit, put them into the prompt as data, and check the sources in the answer. Then I'd add one sentence about how I measured my own." },
+  { "level": "intermediate", "question": "How do you decide between RAG, fine-tuning and a larger context?",
+    "answer": "I ask what's missing. **Facts** that change or need a source: RAG. A fixed **style or form**: perhaps fine-tuning. One text that **fits completely** and is needed as a whole: put it into the prompt.\n\nBefore all of that, I try a better prompt. And I compare the ways with the same questions, including cost and waiting time." },
+  { "level": "scenario", "question": "Two valid documents contradict each other, and the assistant picks one of them. What do you change?",
+    "answer": "The assistant shouldn't decide silently. It says that the sources **differ**, shows both with their dates, and names a person who can decide.\n\nThen I go to the cause: each document gets an owner, a date and a status, and replaced versions leave the index. RAG shows bad documentation. It can't repair it." },
+  { "level": "engineering", "question": "Design a RAG system for the internal documents of a company.",
+    "answer": "First I ask: which sources, how many people, who may see what, and what happens after a wrong answer?\n\n**Index:** cut by structure, with date, owner and **rights** for each chunk. **Search:** the filter for rights is inside the search, then meaning and words together. Nothing above the limit means \"not found\". **Answer:** with sources, checked in code.\n\n**Quality:** real questions from employees, recall and a check of the answers. Separate tests make sure that nobody sees a forbidden document. **Operation:** a fresh index, alerts, short logs, and a way back to the last version." }
+]

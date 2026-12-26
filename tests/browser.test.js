@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core'
 const BASE = '/ai-learning-companion/'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
 const WIDTHS = [360, 390, 430, 768, 1024, 1440]
-const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/30', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
+const PAGES = ['dashboard', 'roadmap', 'lessons', 'day/1', 'day/6', 'day/13', 'day/13/project', 'day/14/project', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/20/project', 'day/21', 'day/21/project', 'day/22', 'day/23', 'day/24', 'day/25', 'day/26', 'day/27', 'day/27/project', 'day/28', 'day/28/project', 'day/29', 'day/30', 'day/31', 'practice', 'bookmarks', 'revision', 'progress', 'more', 'nowhere']
 let server, browser, url
 
 // A browser sometimes hangs while it starts, above all on a busy build machine. Then try the next one.
@@ -73,7 +73,7 @@ describe.concurrent('layout', () => {
     for (const p of PAGES) {
       await page.goto(`${url}#/${p}`)
       await page.locator('h1').first().waitFor()
-      if (['day/1', 'day/6', 'day/13', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/21'].includes(p)) {
+      if (['day/1', 'day/6', 'day/13', 'day/15', 'day/16', 'day/17', 'day/18', 'day/19', 'day/20', 'day/21', 'day/22', 'day/23', 'day/24', 'day/25', 'day/26', 'day/27', 'day/28', 'day/29', 'day/30'].includes(p)) {
         await page.getByRole('button', { name: 'Expand all sections' }).click()
         await page.locator('summary').evaluateAll((all) => all.forEach((el) => el.click()))
         expect(await page.locator('details:not([open])').count(), `${p}: everything is open`).toBe(0)

@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "Tell me about yourself.",
+    "answer": "Three parts in about 30 to 60 seconds: **what I do today**, **what I've built lately** with one detail that I can prove, and **what I'm looking for**.\n\nI end with what I'm looking for, so the other person knows where to go on. Private things and a list of all my jobs don't belong here." },
+  { "level": "intermediate", "question": "Why do you want to leave your current job?",
+    "answer": "Look forward and stay friendly. For example: \"I'd like to work on AI functions and on the server side every day, and I'm looking for a team that does that.\"\n\nNo complaints about the employer or colleagues. The listener would wonder what you'll say about **them** one day." },
+  { "level": "scenario", "question": "You're asked something that you've never heard of. What do you do?",
+    "answer": "I say so, and then I show how I'd deal with it: \"I don't know this term. From the context, I guess it's about ... Is that right?\"\n\nIf it is, I connect it with something that I know. If not, I say how I'd find out: official documentation, a small test. **Guessing with a confident voice** is the only really bad way." },
+  { "level": "engineering", "question": "Do you have any questions for us?",
+    "answer": "Yes, always. For an AI team, for example:\n\n- How do you **notice** when an answer is wrong?\n- What do your test questions look like, and who looks after them?\n- Who may approve a change, also one that was written by a tool?\n\nThe answers tell me how they work. If nobody measures quality, that could be a warning, or exactly the job that I'd like to do. Then I ask that too." }
+]

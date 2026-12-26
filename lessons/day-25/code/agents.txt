@@ -1,0 +1,20 @@
+16 | What is an agent, and how is it different from a workflow? | Give me an example of each.
+15 | How does tool calling work? | Who decides which tools exist?
+15 | What is an agent loop, and how does it stop? | What happens when it hits the limit?
+16 | When should you not use an agent? | How would you decide?
+15 | How do you design good tools? | Why a strict schema?
+15 | How do you check whether a tool call is allowed? | Where do the limits live?
+16 | A tool fails. What happens next? | What does idempotent mean?
+16 | How do agents handle memory? | How do you get rid of a wrong memory?
+20 | How do you evaluate an agent? | Why look at more than the final answer?
+16 | How do you control cost and waiting time in agents? | What is the danger of a loop without a budget?
+18 | What is the difference between direct and indirect prompt injection? | Why can't the model tell orders from data?
+18 | How do you defend against prompt injection? | Can you prevent it completely?
+18 | Which three capabilities are dangerous together? | Give me an example.
+17 | How can data leak through an answer, without any tool? | How do you test for it?
+18 | What does least privilege mean for an agent? | Why not give it admin rights, so that it never fails?
+16 | When do you ask a person for approval? | Isn't that slow?
+17 | Is the system prompt a secret? | Where do secrets belong?
+17 | What are guardrails, and where do you put them? | Do they make the app slower?
+18 | How do you test and watch security? | What if a test attack succeeds?
+21 | The agent did something it should not have done. What do you do? | What did you prepare in advance?

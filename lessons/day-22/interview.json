@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "What belongs in the README of a project?",
+    "answer": "What it does and for whom, how to run it, how it works, the tests, and the **limits**. A stranger should understand it in a minute and start it in a few more.\n\nI check it with a **fresh clone**: I follow my own instructions and use nothing that's only in my head." },
+  { "level": "intermediate", "question": "You committed an API key and deleted it in the next commit. Is everything fine?",
+    "answer": "No. The older commit still contains it. I **cancel the key first** and create a new one. Then I look at the provider's usage page for calls that aren't mine.\n\nAfter that I repair the cause: the file goes into `.gitignore`, and I add a scan before each commit or in the pipeline. I rewrite the history only for things that can't be cancelled, because copies and forks keep the old commits anyway." },
+  { "level": "scenario", "question": "Your live demo fails in the interview. What do you do?",
+    "answer": "I stay calm and say what I see: \"The model server doesn't answer. This is the message that a user would get.\" That's part of the product too.\n\nThen I switch to my **recording** or to the mode with a stand-in, which needs no network. I tell them openly which one it is. Afterwards I explain how I'd find the cause." },
+  { "level": "engineering", "question": "How would you keep secrets out of all repositories of a team?",
+    "answer": "**Fewer secrets:** short-lived credentials where possible, and a secret store for the rest. Each one with few rights, so that a leak hurts less.\n\n**Several nets:** a scan on the developer's computer, push protection on the server, and a scan in the pipeline. Then one full scan of the old history.\n\n**A plan:** who cancels a key, how fast, and where we look for misuse. We practise it once. Scanners miss unknown kinds of keys, so the plan matters more than the scanner." }
+]

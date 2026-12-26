@@ -1,0 +1,12 @@
+19 | How do you use AI coding tools in your work? | Which one, and for what exactly?
+19 | What do you not hand over to an AI tool? | What do your company's rules say?
+19 | How do you review AI-written code? | Which problem do you see most?
+19 | What does it mean to write a spec first? | Show me one.
+19 | How do you give an AI tool the right context? | What belongs in its instruction file?
+20 | The tool wrote the code and also the tests. Is that a problem? | How do you know that a test is any good?
+20 | How do you debug with an AI tool? | What if it keeps suggesting wrong fixes?
+20 | The tool suggests a package that you don't know. What do you do? | How would you notice that it doesn't exist?
+20 | What are the security risks of AI-written code? | Which permissions would you give a coding agent?
+20 | How do you know that AI-written code really works? | What if you can't run it?
+26 | Do AI tools really make developers faster? | Give me a number.
+26 | How do you keep learning when a tool writes the code? | How would your manager see that?

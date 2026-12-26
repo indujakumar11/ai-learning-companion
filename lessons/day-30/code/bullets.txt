@@ -1,0 +1,6 @@
+Built a RAG app over 12 PDF files; measured recall@3 on 30 questions of my own
+Responsible for AI features
+Built a chatbot for support questions
+Passionate team player with cutting-edge skills
+Cutter of 3 wires
+Built a system that cut costs by 90%

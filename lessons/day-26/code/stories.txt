@@ -1,0 +1,8 @@
+26 | Tell me about a time an AI tool gave you a wrong answer. | How did you notice?
+26 | Tell me about a time you disagreed with a colleague. | What if it had been your boss?
+26 | Tell me about a time you had to learn something quickly. | How did you know that you understood it?
+26 | How do you handle unclear requirements? | Give me an example.
+26 | Tell me about a mistake you made. | What would you do differently?
+26 | Tell me about a project you're proud of. | What would you change?
+26 | Aren't you worried that AI will take developers' jobs? | What are you doing about it?
+26 | How do you keep up when this field changes so fast? | What did you try most recently?

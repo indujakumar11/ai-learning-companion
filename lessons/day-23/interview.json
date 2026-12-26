@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "How would you explain tokens and the context window to a product manager?",
+    "answer": "Tokens are the pieces in which a model reads and writes. Price, speed and limits are counted in them. The context window is **how much it can look at in one go**, including its answer.\n\nFor the product, this means: long chats cost more with each message, and what no longer fits is forgotten. I'd add one number from my own app." },
+  { "level": "intermediate", "question": "What do you check before a prompt goes into production?",
+    "answer": "A set of test questions with **difficult cases** and some that I didn't use while writing. Each one runs several times. The answer is checked in code.\n\nThen: empty, very long and hostile input, the cost per request, a limit per user and a switch to turn it off. I also look at what we write into the logs, and I plan to run the tests again when the model changes." },
+  { "level": "scenario", "question": "Your AI feature works on your laptop but fails in production. How do you look for the cause?",
+    "answer": "I take **one failing request** and try to repeat it. Then I go from outside to inside: status codes and stop reasons in the log, time limits, rate limits, settings that are missing on the server, another model version.\n\nIf all of that is fine, I compare the real input with my test questions. Often it's longer, in another language or empty. I add the case to the tests **before** I repair it." },
+  { "level": "engineering", "question": "You have one week to add an AI feature to our product. What's your plan?",
+    "answer": "**Day 1:** agree on what success means, and collect 20 real examples with the right answer. **Day 2:** the simplest version, one prompt behind a server route. **Day 3:** run the examples, read the failures, add a schema and checks. **Day 4:** errors, limits, costs. **Day 5:** a switch to turn it off, and a small group of users.\n\nIf time gets short, I cut extras and not the tests or limits. At the end I say clearly what I haven't checked." }
+]

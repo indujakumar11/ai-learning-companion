@@ -1,0 +1,62 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,7 @@
+ {
+   "type": "module",
+   "dependencies": {
++    "month-limit-utils": "^2.1.0",
+     "next": "16.5.3",
+     "zod": "^4.6.7"
+   }
+diff --git a/src/app/api/ask/route.ts b/src/app/api/ask/route.ts
+--- a/src/app/api/ask/route.ts
++++ b/src/app/api/ask/route.ts
+@@ -4,8 +4,8 @@ import { answer, currentUser, usesOf } from "@/lib/server";
+ export async function POST(request: Request) {
+   const user = await currentUser();
+   if (!user) return Response.json({ error: "Please log in." }, { status: 401 });
+-  const { question } = await request.json();
+-  if (creditsLeft(await usesOf(user.id), user.id, new Date()) === 0) {
++  const { question, plan } = await request.json();
++  if (creditsLeft(await usesOf(user.id), user.id, new Date(), plan) === 0) {
+     return Response.json({ error: "No questions left this month." }, { status: 429 });
+   }
+   return Response.json(await answer(question, user));
+diff --git a/src/lib/credits.ts b/src/lib/credits.ts
+--- a/src/lib/credits.ts
++++ b/src/lib/credits.ts
+@@ -1,12 +1,15 @@
+ const LIMIT = 100; // questions per month
++const TEAM_LIMIT = 500;
+ 
+ export type Use = { userId: string; at: Date };
+ 
+-export function creditsLeft(uses: Use[], userId: string, now: Date) {
++export function creditsLeft(uses: Use[], userId: string, now: Date, plan?: any) {
++  const limit = plan ? TEAM_LIMIT : LIMIT;
+   const mine = uses.filter((use) => use.userId === userId && sameMonth(use.at, now));
+-  return Math.max(0, LIMIT - mine.length);
++  console.log("credits", userId, uses);
++  return limit - mine.length;
+ }
+ 
+ function sameMonth(a: Date, b: Date) {
+-  return a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth();
++  return a.getUTCMonth() === b.getUTCMonth();
+ }
+diff --git a/tests/credits.test.ts b/tests/credits.test.ts
+--- a/tests/credits.test.ts
++++ b/tests/credits.test.ts
+@@ -8,9 +8,6 @@ const uses = (count: number, at = now) => Array.from({ length: count }, () => ({
+ test("each question costs one credit", () => {
+   assert.equal(creditsLeft(uses(3), "u1", now), 97);
+ });
+-test("the limit never goes below zero", () => {
+-  assert.equal(creditsLeft(uses(120), "u1", now), 0);
+-});
+-test("last year's December doesn't count", () => {
+-  assert.equal(creditsLeft(uses(5, new Date("2025-12-15T12:00:00Z")), "u1", now), 100);
++test("a team gets 500", () => {
++  assert.equal(creditsLeft(uses(3), "u1", now, "team"), 497);
+ });

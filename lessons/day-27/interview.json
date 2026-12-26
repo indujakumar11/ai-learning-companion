@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "How do you approach a system design question?",
+    "answer": "In eight steps: questions, numbers, drawing, data, model, tests, cost and load, risks and launch.\n\nThe beginning matters most: who uses it, what's a good answer, and **what does a wrong one cost**? Then I state my assumptions with numbers and start with the simplest design that could work." },
+  { "level": "intermediate", "question": "How do you decide between a workflow and an agent in a design?",
+    "answer": "If I can write down the steps, it's a **workflow**. It's cheaper, faster and easier to test.\n\nAn agent is right when the next step depends on what was just found, as in research. Then it gets limits for steps and cost, only reading tools at first, and a person for everything that can't be undone." },
+  { "level": "scenario", "question": "Your design is too expensive. What do you do?",
+    "answer": "I **measure** where the tokens go before I change anything. Then I go through the levers: a smaller model for simple steps, shorter input, fewer calls, batch for work that can wait, remembered results with respect for permissions.\n\nEach one only if my test questions stay just as good. And I calculate the cost for each useful result, not for each call." },
+  { "level": "engineering", "question": "Design a system that reads 100,000 invoices a day.",
+    "answer": "**Questions:** is it urgent, what does a wrong total cost, are there scans? I assume that it can wait until night, so a batch at half price: about $15 a day for the model in my assumptions.\n\n**Way:** queue, text recognition, the model copies each value **with a quote**, code checks quotes, dates and sums. Three results: fine, a person looks, failed. Each invoice has a number, so that a restart doesn't pay twice.\n\n**Quality:** the most dangerous case is wrong and unnoticed. So people regularly check samples of those that were \"fine\". The time of these people probably costs more than the model." }
+]

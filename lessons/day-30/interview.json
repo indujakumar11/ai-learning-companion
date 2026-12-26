@@ -1,0 +1,10 @@
+[
+  { "level": "basic", "question": "Why do you want to work with AI, and why here?",
+    "answer": "Two parts. First, **one moment** from your projects that you really enjoyed or that surprised you. Then a concrete point about this company: its product, a problem that you recognise, or how the team works.\n\nIf the second part would fit any other company too, look at their product once more." },
+  { "level": "intermediate", "question": "How do you keep up with a field that changes so fast?",
+    "answer": "With a small, regular habit: official documentation and release notes of the tools that I use, and now and then a **small test** of something new.\n\nMy test questions help me: when a new model comes out, I run them again and see whether it's better for **my** task. I skip most of the news. I'd add what I tried last and how it went." },
+  { "level": "scenario", "question": "You have no professional experience with AI. Why should we invite you?",
+    "answer": "I say it openly: \"That's right, my AI projects are private ones.\" Then I show what they contain that's often missing: tests, measured search, protection against attacks and a list of **limits**.\n\nAnd I bring something that others may not have: experience with real users, reviews and releases from my work so far. That's needed for AI functions too." },
+  { "level": "engineering", "question": "What would you do in your first 30 days here?",
+    "answer": "**First week:** run the product, talk to users or to the support team, and repair one small thing, so that I know the way to production.\n\n**Then:** look at how quality is measured. If there are no test questions, I'd collect 20 to 30 real ones with the team. That helps with every later decision.\n\n**By the end:** one small improvement whose effect we can show. I ask early and write down what I had to search for, because it helps the next new person." }
+]
